@@ -1,0 +1,2549 @@
+\documentclass[12pt,a4paper]{article}
+
+% =========================================================
+% 1. PAGE LAYOUT & MATHEMATICS (LOAD BEFORE UNICODE-MATH)
+% =========================================================
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,mathtools}
+\usepackage{graphicx}
+
+% =========================================================
+% 2. ACADEMIC FONTS (XELATEX / LUALATEX)
+% =========================================================
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+
+\providecommand{\bm}[1]{\symbf{#1}}
+\setcounter{MaxMatrixCols}{12}
+
+% =========================================================
+% 3. TABLES
+% =========================================================
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+
+% =========================================================
+% 4. GRAPHICS
+% =========================================================
+\usepackage{tikz}
+\usetikzlibrary{
+	arrows.meta,
+	positioning,
+	fit,
+	backgrounds,
+	calc
+}
+
+% =========================================================
+% 5. GENERAL FORMATTING & COLORS
+% =========================================================
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tocloft}
+\usepackage{hyperref}
+
+\definecolor{DarkBlue}{HTML}{23538F}
+\definecolor{DarkRed}{HTML}{B3283C}
+\definecolor{DarkGreen}{HTML}{2B7A4B}
+\definecolor{LightBlue}{HTML}{EEF4FA}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=DarkBlue,
+	urlcolor=DarkBlue,
+	citecolor=DarkGreen,
+	bookmarksnumbered=true
+}
+
+% =========================================================
+% 6. SECTION NUMBERING AND TABLE OF CONTENTS
+% =========================================================
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{DarkBlue}}
+\setlength{\cftbeforetoctitleskip}{0.4em}
+\setlength{\cftaftertoctitleskip}{0.6em}
+
+% =========================================================
+% 7. SPACING & LISTS
+% =========================================================
+\setstretch{1.35}
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+
+\setlist[itemize]{
+	label={$\bullet$},
+	leftmargin=2em,
+	itemsep=0.4em,
+	topsep=0.35em
+}
+
+\setlist[enumerate]{
+	leftmargin=2.2em,
+	itemsep=0.45em,
+	topsep=0.35em
+}
+
+% =========================================================
+% 8. HEADER AND FOOTER
+% =========================================================
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[R]{%
+	\small\color{DarkBlue}%
+	MCDM -- Homework 2%
+}
+
+\fancyhead[L]{%
+	\small\color{DarkBlue}%
+	Kourosh Asil Gharabaghi -- 830505008%
+}
+
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{28pt}
+
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[C]{\thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+% =========================================================
+% 9. FORMATTING HELPERS
+% =========================================================
+\newcommand{\keyterm}[1]{%
+	\textcolor{DarkGreen}{\textbf{#1}}%
+}
+
+\newcommand{\warningterm}[1]{%
+	\textbf{#1}%
+}
+
+\newcommand{\blue}[1]{%
+	\textcolor{DarkBlue}{\textbf{#1}}%
+}
+
+% =========================================================
+% 10. MATHEMATICAL SHORTCUTS
+% =========================================================
+\newcommand{\W}{\bm{W}}
+\newcommand{\I}{\bm{I}}
+\newcommand{\zeros}{\mathbf{0}}
+
+% =========================================================
+% DOCUMENT BEGINS
+% =========================================================
+\begin{document}
+	
+	\begin{center}
+		{\LARGE\bfseries\color{DarkBlue} Detailed Solutions to Homework 2}\\[0.3em]
+		{\large\bfseries\color{DarkRed} Multi-Criteria Decision Making (MCDM)}\\[0.35em]
+		{\normalsize Conceptual and Mathematical Foundations of the Analytic Network Process (ANP)}\\[0.45em]
+		{\normalsize\bfseries\color{DarkGreen} Kourosh Asil Gharabaghi \quad -- \quad 830505008}
+	\end{center}
+	
+	\vspace{0.4em}
+	\hrule
+	\vspace{0.5em}
+	
+	% =========================================================
+	% TABLE OF CONTENTS
+	% =========================================================
+	\tableofcontents
+	\clearpage
+	
+	% =========================================================
+	% QUESTION 1
+	% =========================================================
+	\section{\texorpdfstring{\textcolor{DarkRed}{Question 1 -- Conceptual and Mathematical Foundations of ANP}}{Question 1 -- Conceptual and Mathematical Foundations of ANP}}
+	
+	In the selection of a next-generation smart manufacturing platform, decision elements are not independent of one another: capital expenditure depends on technical flexibility, cybersecurity exposure reshapes maintenance costs, and the candidate architectures themselves determine which operational criteria become bottlenecks. The \textbf{Analytic Network Process (ANP)} is designed to model such problems because, unlike a strictly one-way hierarchy, it incorporates inner dependence, outer dependence, and feedback within a network structure.
+	
+	% ---------------------------------------------------------
+	\subsection{\texorpdfstring{\textcolor{DarkBlue}{(a) Dependence versus Feedback}}{(a) Dependence versus Feedback}}
+	
+	\subsubsection{Structural Distinction Between Dependence and Feedback}
+	
+	\keyterm{Dependence} means that the priority or evaluation of one element is influenced by another element, and based on the positions of elements within clusters it is divided into two categories:
+	
+	\begin{itemize}
+		\item \blue{Outer Dependence:}
+		The influence of elements in one cluster on elements in another cluster.
+		\textbf{Example in the problem:} Elements in the ``Cybersecurity'' cluster (such as intrusion vulnerability level) affect elements in the ``Cost'' cluster (maintenance and security monitoring costs). Because these elements belong to two distinct clusters, the relationship is outer dependence.
+		
+		\item \blue{Inner Dependence:}
+		The mutual or internal influence among elements within a single cluster.
+		\textbf{Example in the problem:} Within the ``Operational Performance'' cluster, production accuracy and production speed influence each other; higher accuracy requires tighter controls that slow down the production line. Because both elements lie in the same cluster, this is inner dependence.
+	\end{itemize}
+	
+	By contrast, \keyterm{Feedback} is a structural property at the level of network paths that occurs when a directed loop or closed path exists in the network, such that influence originates in a cluster and, after passing through one or more intermediate clusters (such as alternatives), returns to the originating cluster or higher levels. Thus, dependence can be unidirectional, whereas feedback requires a return cycle.
+	
+	\textbf{Example of feedback in the problem:} Cybersecurity vulnerabilities increase maintenance costs, and both criteria affect the choice of platform architecture; however, selecting a specific architecture also alters vulnerability levels and maintenance complexity:
+	
+	\[
+	\text{Cybersecurity}
+	\longrightarrow
+	\text{Maintenance Cost}
+	\longrightarrow
+	\text{Platform Architecture Selection}
+	\longrightarrow
+	\text{Security and Maintenance Requirements}.
+	\]
+	
+	\subsubsection{Why Forcing an AHP Hierarchy Systematically Distorts Priorities}
+	
+	AHP models a problem as a top-down directed tree (Goal $\leftarrow$ Criteria $\leftarrow$ Alternatives) assuming complete independence among elements at the same level and no influence of alternatives on criteria. Forcing a problem with strong inner dependence and feedback into this structure introduces three systematic distortions:
+	
+	\begin{enumerate}
+		\item \warningterm{Ignoring synergy and trade-offs among criteria:} Omitting inner-dependence blocks computes weights of correlated criteria (such as accuracy and speed, or flexibility and capital cost) without accounting for mutual interaction, causing structural overestimation or underestimation of key criteria.
+		\item \warningterm{Eliminating feedback from alternatives to criteria:} In AHP, criteria weights are fixed independently of the alternatives, whereas in this problem each architecture creates different operational bottlenecks and security risks that should readjust criteria importance.
+		\item \warningterm{Unrealistic shift in final rankings:} Because the final priority vector is obtained by multiplying distorted criteria weights by alternative scores, the resulting alternative ranking diverges meaningfully from the true network model.
+	\end{enumerate}
+	
+	% ---------------------------------------------------------
+	\subsection{\texorpdfstring{\textcolor{DarkBlue}{(b) Network Classifications and Reducibility}}{(b) Network Classifications and Reducibility}}
+	
+	\subsubsection{Comparison of Four Structures in Saaty's Classification}
+	
+	\begin{itemize}
+		\item \blue{Hiernet:} A network with a predominantly hierarchical structure whose main flow is top-down, but which—unlike a traditional hierarchy—allows some network connections and horizontal or limited dependencies.
+		\item \blue{Suparchy:} A composite structure made up of several independent sub-hierarchies or hierarchical clusters connected at higher levels; each sub-part maintains its own hierarchical order while inter-cluster interaction takes place at a macro level.
+		\item \blue{Intarchy:} A network whose primary focus is inner dependence within a single cluster or unified set, where elements at one level mutually influence one another without multiple hierarchical levels.
+		\item \blue{Sinarchy:} The most general network structure featuring extensive mutual and feedback interactions across and within clusters, governed by no single one-way top-down hierarchy.
+	\end{itemize}
+	
+	\subsubsection{Reducibility via Directed Reachability and Strongly Connected Components}
+	
+	We model the network as a directed graph in which an entry $w_{ij} > 0$ in the supermatrix denotes a directed edge from node $j$ to node $i$.
+	
+	\begin{itemize}
+		\item \keyterm{Irreducible Network:} Its corresponding directed graph is \textbf{strongly connected}; that is, there is a directed path from every node $u$ to every node $v$, so the entire network forms a single strongly connected component. In this case, no permutation of rows and columns can put the supermatrix into block-triangular form.
+		\item \keyterm{Reducible Network:} The graph contains more than one strongly connected component, and at least two nodes lack mutual reachability. With an appropriate ordering of nodes, the supermatrix takes a block-triangular form.
+	\end{itemize}
+	
+	\subsubsection{Markov-Chain Interpretation and Vanishing Source-Cluster Priority in the Limit}
+	
+	If the weighted supermatrix $\W$ is nonnegative and column-stochastic ($\sum_i w_{ij} = 1$), the priority evolution equation $\bm{x}^{(k+1)} = \W\bm{x}^{(k)}$ is mathematically identical to a discrete-time Markov chain in which $w_{ij}$ is the transition probability from state $j$ to state $i$.
+	
+	Suppose the network consists of a source cluster $S$ and a downstream set $D$ (containing a closed cycle) such that a directed path exists from $S$ to $D$ ($B \neq \zeros$) but no return path exists from $D$ to $S$. Ordering states as $(S, D)$, the supermatrix takes the block form:
+	
+	\[
+	\W =
+	\begin{bmatrix}
+		A & \zeros \\
+		B & C
+	\end{bmatrix},
+	\qquad
+	\W^k =
+	\begin{bmatrix}
+		A^k & \zeros \\
+		B_k & C^k
+	\end{bmatrix}.
+	\]
+	
+	In Markov-chain terminology, states in the source cluster $S$ are \textbf{transient}, while states in the closed downstream cycle $D$ form a \textbf{closed recurrent class}. As $k \to \infty$, probability mass gradually exits $S$ into $D$; because there are no outgoing edges from $D$ back to $S$, this mass becomes trapped in $D$. Mathematically, the spectral radius of the transient block $A$ is strictly less than unity ($\rho(A) < 1$), so:
+	
+	\[
+	\lim_{k\to\infty} A^k = \zeros
+	\quad \Longrightarrow \quad
+	\lim_{k\to\infty} \W^k =
+	\begin{bmatrix}
+		\zeros & \zeros \\
+		\lim_{k\to\infty} B_k & \lim_{k\to\infty} C^k
+	\end{bmatrix}.
+	\]
+	
+	Consequently, the rows corresponding to the source cluster $S$ vanish completely in the limit supermatrix, and steady-state priorities are determined exclusively by the stationary distribution of the closed downstream cycle ($C$).
+	
+	% ---------------------------------------------------------
+	\subsection{\texorpdfstring{\textcolor{DarkBlue}{(c) Cyclicity and the Ces\`aro Sum}}{(c) Cyclicity and the Cesaro Sum}}
+	
+	\subsubsection{Block Computation of \texorpdfstring{$\W^2$ and $\W^3$}{W\^{}2 and W\^{}3}}
+	
+	For a purely bipartite two-cluster network without inner dependence, we have:
+	
+	\[
+	\W =
+	\begin{bmatrix}
+		\zeros & W_{12} \\
+		W_{21} & \zeros
+	\end{bmatrix}.
+	\]
+	
+	Performing block matrix multiplication gives the second and third powers:
+	
+	\[
+	\boxed{
+		\W^2 =
+		\begin{bmatrix}
+			\zeros & W_{12} \\
+			W_{21} & \zeros
+		\end{bmatrix}
+		\begin{bmatrix}
+			\zeros & W_{12} \\
+			W_{21} & \zeros
+		\end{bmatrix}
+		=
+		\begin{bmatrix}
+			W_{12}W_{21} & \zeros \\
+			\zeros & W_{21}W_{12}
+		\end{bmatrix}
+	}
+	\]
+	
+	\[
+	\boxed{
+		\begin{aligned}
+			\W^3 &= \W^2 \W =
+			\begin{bmatrix}
+				W_{12}W_{21} & \zeros \\
+				\zeros & W_{21}W_{12}
+			\end{bmatrix}
+			\begin{bmatrix}
+				\zeros & W_{12} \\
+				W_{21} & \zeros
+			\end{bmatrix} \\
+			&=
+			\begin{bmatrix}
+				\zeros & W_{12}W_{21}W_{12} \\
+				W_{21}W_{12}W_{21} & \zeros
+			\end{bmatrix}
+		\end{aligned}
+	}
+	\]
+	
+	In general, for every integer $m \ge 1$, even powers zero out the off-diagonal blocks ($\W^{2m}$ is block-diagonal), while odd powers keep the diagonal blocks zero.
+	
+	\subsubsection{Why \texorpdfstring{$\lim_{k\to\infty}\W^k$}{lim W\^{}k} Fails to Exist in General}
+	
+	Although $\W$ is irreducible and column-stochastic, the bipartite structure forces movement across the network to alternate between the two clusters ($C_1 \to C_2 \to C_1 \to \dots$). Return to any state is possible only in an even number of steps, so the Markov chain is \textbf{periodic} with period $d = 2$. By the Perron--Frobenius theorem, $\W$ has two eigenvalues on the unit circle ($\lambda_1 = 1$ and $\lambda_2 = -1$). Hence $\W^k$ oscillates between two distinct sub-sequences (even and odd $k$) and $\lim_{k\to\infty}\W^k$ does not converge in general.
+	
+	\subsubsection{Convergence of the Ces\`aro Limit to a Unique Global Priority Matrix}
+	
+	The Ces\`aro average is defined as:
+	
+	\[
+	\overline{\W} = \lim_{N\to\infty} \frac{1}{N} \sum_{r=1}^{N} \W^r.
+	\]
+	
+	For a finite, irreducible Markov chain (even if periodic), the Markov ergodic theorem guarantees a \textbf{unique} normalized stationary vector $\bm{\pi}$ satisfying:
+	
+	\[
+	\W\bm{\pi} = \bm{\pi},
+	\qquad
+	\bm{\pi} > \zeros,
+	\qquad
+	\bm{1}^T \bm{\pi} = 1.
+	\]
+	
+	Ces\`aro averaging damps out oscillations from eigenvalues on the unit circle such as $(-1)^r$, since $\frac{1}{N}\sum_{r=1}^N (-1)^r \to 0$. Thus, the Ces\`aro limit always exists and equals a matrix whose columns are all identical to $\bm{\pi}$:
+	
+	\[
+	\boxed{
+		\overline{\W} = \bm{\pi}\bm{1}^T
+	}
+	\]
+	
+	Because all columns of $\overline{\W}$ are identical and equal to $\bm{\pi}$, the resulting global priorities are independent of the initial state and uniquely, well defined.
+	
+	% ---------------------------------------------------------
+	\subsection{\texorpdfstring{\textcolor{DarkBlue}{(d) Modeling Self-Feedback}}{(d) Modeling Self-Feedback}}
+	
+	\subsubsection{Effect of Method (i) (Placing 1's on the Main Diagonal of \texorpdfstring{$W_{ii}$}{W\_ii}) on Column-Stochasticity and Periodicity}
+	
+	\begin{itemize}
+		\item \blue{Impact on column-stochasticity:}
+		If the weighted supermatrix is column-stochastic prior to introducing self-feedback ($\sum_r w_{rj} = 1$), placing $1$ on a diagonal entry $(W_{ii})_{jj}$ without modifying other entries makes that column sum to $2$ ($\sum_r w'_{rj} = 2 \neq 1$), breaking column-stochasticity. Restoring column-stochasticity requires re-normalizing the column (dividing by $2$), which halves all outgoing transitions from element $j$ to other elements and forces a self-loop weight of exactly $0.5$.
+		
+		\item \blue{Breaking periodicity:}
+		In the directed network graph, placing a positive value on the main diagonal creates a \textbf{self-loop} at node $j$, allowing return to that state in $1$ step. Because the greatest common divisor of return path lengths becomes $1$, the period of that state (and of the entire chain in an irreducible network) drops to $d = 1$, making the chain \textbf{aperiodic}.
+	\end{itemize}
+	
+	\subsubsection{Why Method (i) and Method (ii) Can Yield Substantially Different Limit Priorities}
+	
+	\begin{enumerate}
+		\item \warningterm{Mechanical uniform self-retention versus judgment-based relative weighting:} Method (i) mechanically assigns a fixed self-loop weight to each element and does not model mutual interactions among distinct elements within cluster $i$, whereas Method (ii) uses full pairwise comparisons to extract relative influence intensities and populate off-diagonal entries of $W_{ii}$ as well.
+		\item \warningterm{Different spectral structure and state persistence:} Method (i) artificially increases retention in every state (high stickiness within cluster $i$), whereas Method (ii) channels priority flow inside the cluster toward more influential elements.
+		\item \warningterm{Propagation across the full supermatrix:} Because the limit supermatrix arises from repeated multiplication of all network blocks, differences in the internal structure of $W_{ii}$ propagate through outer-dependence and feedback paths to other clusters (including alternatives), shifting the final global priorities substantially.
+	\end{enumerate}
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.45}
+		\small
+		\begin{tabular}{p{3.0cm}p{4.6cm}p{4.6cm}}
+			\toprule
+			\textbf{\color{DarkBlue}Comparison Criterion} &
+			\textbf{\color{DarkBlue}Method (i): Unit Diagonal} &
+			\textbf{\color{DarkBlue}Method (ii): Full Pairwise Comparison} \\
+			\midrule
+			\RaggedRight Structure of block $W_{ii}$ &
+			\RaggedRight Fixed value on main diagonal; zero off-diagonal entries &
+			\RaggedRight Weights distributed across all cluster elements from expert judgments \\
+			\addlinespace
+			\RaggedRight Column-stochasticity &
+			\RaggedRight Violated; requires re-normalization (halving other weights) &
+			\RaggedRight Preserved via normalization of pairwise priority vectors \\
+			\addlinespace
+			\RaggedRight Effect on periodicity &
+			\RaggedRight Breaks periodicity ($d=1$) via positive self-loops &
+			\RaggedRight Depends on whether diagonal entries in judgment matrices are nonzero \\
+			\addlinespace
+			\RaggedRight Modeling fidelity &
+			\RaggedRight Approximate; assumes fixed self-influence only &
+			\RaggedRight Accurate; captures true inner dependence among cluster elements \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	\vspace{1.2em}
+	\hrule
+	\vspace{1.0em}
+	
+	% =========================================================
+	% QUESTION 2 -- Complete ANP Implementation
+	% =========================================================
+	\section{\texorpdfstring{\textcolor{red!75!black}{Question 2 -- Analytical ANP Modeling with Alternatives}}{Question 2 -- Analytical ANP Modeling with Alternatives}}
+	
+	\subsection{\texorpdfstring{\textcolor{blue!75!black}{Introduction and Problem Definition}}{Introduction and Problem Definition}}
+	
+	In this problem, the objective is to select the most suitable grid-scale energy storage technology. Unlike conventional hierarchical models in which criteria only affect the evaluation of alternatives, mutual dependence between criteria and alternatives is accounted for here.
+	
+	Accordingly, we use the \textbf{Analytic Network Process (ANP)} to model the problem.
+	
+	The decision structure consists of two main clusters:
+	
+	\begin{itemize}
+		\item Criteria cluster:
+		\[
+		C=\{C_1,C_2,C_3\}
+		\]
+		comprising Lifecycle Cost, Dispatch Efficiency \& Scalability, and Environmental \& Safety Risk.
+		
+		\item Alternatives cluster:
+		\[
+		A=\{A_1,A_2,A_3\}
+		\]
+		comprising Lithium-Iron-Phosphate Battery, Vanadium Redox Flow Battery, and Green Hydrogen Storage.
+	\end{itemize}
+	
+	The ordering of elements across all $6\times6$ matrices is taken as:
+	
+	\[
+	\mathcal{E}=
+	(C_1,C_2,C_3,A_1,A_2,A_3)
+	\]
+	
+	The final objective is to extract the global priorities of the alternatives while accounting for mutual network dependencies.
+	
+	% ---------------------------------------------------------
+	\subsection{\texorpdfstring{\textcolor{blue!75!black}{Part A -- Bipartite Feedback Network ($C \leftrightarrow A$)}}{Part A -- Bipartite Feedback Network (C <-> A)}}
+	% ---------------------------------------------------------
+	
+	\subsubsection{\texorpdfstring{\textcolor{green!50!black}{Step 1: Network and Decision-Making Meaning}}{Step 1: Network and Decision-Making Meaning}}
+	
+	In the first step, the clusters, elements, and influence relationships among them are specified.
+	
+	In this part, there are two primary relationships:
+	
+	\begin{enumerate}
+		\item Dependence from the Criteria cluster to the Alternatives cluster:
+		\[
+		C\longrightarrow A
+		\]
+		meaning that criteria influence the evaluation and desirability of the alternatives.
+		
+		\item Feedback from the Alternatives cluster to the Criteria cluster:
+		\[
+		A\longrightarrow C
+		\]
+		meaning that the selection or characteristics of each technology can alter the relative importance of the decision criteria (reflecting which criteria govern each technology's real-world deployment bottleneck).
+	\end{enumerate}
+	
+	For example, selecting green hydrogen storage may increase the importance of risk and lifecycle cost in the decision due to infrastructure and safety requirements.
+	
+	In this part, there is no inner dependence among elements within a cluster. Therefore:
+	
+	\[
+	W_{CC}=0_{3\times3}
+	\]
+	
+	\[
+	W_{AA}=0_{3\times3}
+	\]
+	
+	The network structure can be illustrated as follows:
+	
+	\begin{center}
+		\begin{tikzpicture}[
+			node distance=1.8cm,
+			cl/.style={
+				draw=blue!70!black,
+				rounded corners,
+				thick,
+				minimum width=4.2cm,
+				minimum height=1.1cm,
+				align=center
+			},
+			arr/.style={
+				-{Stealth[length=3mm]},
+				thick,
+				draw=red!75!black
+			}
+			]
+			\node[cl] (C) {
+				\textbf{Criteria Cluster}\\
+				$C_1,\ C_2,\ C_3$
+			};
+			
+			\node[cl,below=of C] (A) {
+				\textbf{Alternatives Cluster}\\
+				$A_1,\ A_2,\ A_3$
+			};
+			
+			\draw[arr] (C.south) -- node[right,font=\small] {$C\rightarrow A$} (A.north);
+			
+			\draw[arr,bend right=55] (A.west) to
+			node[left,font=\small,align=center] {$A\rightarrow C$\\Feedback}
+			(C.west);
+		\end{tikzpicture}
+	\end{center}
+	
+	Thus, the network exhibits outer dependence in both directions with no inner dependence at this stage.
+	
+	% ---------------------------------------------------------
+	\subsubsection{\texorpdfstring{\textcolor{green!50!black}{Step 2: Local Priorities via Geometric Mean}}{Step 2: Local Priorities via Geometric Mean}}
+	% ---------------------------------------------------------
+	
+	In this step, a corresponding pairwise comparison matrix is formed for each influence relationship.
+	
+	Following the problem convention, column $j$ represents the priority vector of the elements influencing (or compared with respect to) element $j$.
+	
+	Consequently, we have six pairwise comparison matrices:
+	
+	\begin{itemize}
+		\item Three matrices evaluating alternatives with respect to criteria ($W_{AC}$).
+		\item Three matrices evaluating criteria with respect to alternatives ($W_{CA}$, feedback).
+	\end{itemize}
+	
+	\paragraph{Weight Calculation Method via Geometric Mean}
+	
+	For an $n\times n$ pairwise comparison matrix $M$, we first compute each column sum:
+	
+	\[
+	s_j=\sum_{i=1}^{n}m_{ij}
+	\]
+	
+	Next, we obtain the column-normalized matrix:
+	
+	\[
+	\widetilde m_{ij}=
+	\frac{m_{ij}}{s_j}
+	\]
+	
+	Then, the geometric mean of each row is computed:
+	
+	\[
+	GM_i=
+	\left(
+	\prod_{j=1}^{n}\widetilde m_{ij}
+	\right)^{\frac{1}{n}}
+	\]
+	
+	Finally, the priority vector is obtained by normalizing the row geometric means:
+	
+	\[
+	\boxed{
+		w_i=
+		\frac{GM_i}
+		{\displaystyle\sum_{k=1}^{n}GM_k}
+	}
+	\]
+	
+	Mathematical note: If the geometric mean is computed directly from the original matrix, the final result is identical because:
+	
+	\[
+	GM_i=
+	\left(
+	\frac{\prod_{j=1}^{n}m_{ij}}
+	{\prod_{j=1}^{n}s_j}
+	\right)^{1/n}
+	\]
+	
+	and the factor
+	
+	\[
+	\left(\prod_{j=1}^{n}s_j\right)^{-1/n}
+	\]
+	
+	is constant across all rows. Hence, column normalization prior to taking the geometric mean does not alter the final priority vector.
+	
+	\paragraph{(a) Alternatives with Respect to Criteria ($W_{AC}$)}
+	
+	Here we consider the three matrices comparing $A_1$, $A_2$, and $A_3$ with respect to criteria $C_1$, $C_2$, and $C_3$, respectively.
+	
+	\paragraph{First Matrix: Alternatives wrt Lifecycle Cost ($C_1$)}
+	
+	The given pairwise comparison matrix is:
+	
+	\[
+	M_{A|C_1}=
+	\begin{bmatrix}
+		1&2&4\\
+		\frac12&1&2\\
+		\frac14&\frac12&1
+	\end{bmatrix}
+	\]
+	
+	First, we compute the geometric mean of each row:
+	
+	\[
+	GM_1=(1\times2\times4)^{1/3}=2
+	\]
+	
+	\[
+	GM_2=
+	\left(
+	\frac12\times1\times2
+	\right)^{1/3}=1
+	\]
+	
+	\[
+	GM_3=
+	\left(
+	\frac14\times\frac12\times1
+	\right)^{1/3}
+	=\frac12
+	\]
+	
+	Therefore:
+	
+	\[
+	GM=
+	\begin{bmatrix}
+		2\\1\\\frac12
+	\end{bmatrix}
+	\]
+	
+	The sum of the geometric means is:
+	
+	\[
+	\sum GM_i=2+1+\frac12=\frac72
+	\]
+	
+	Normalizing the vector:
+	
+	\[
+	w_{A|C_1}
+	=
+	\frac{1}{\frac72}
+	\begin{bmatrix}
+		2\\1\\\frac12
+	\end{bmatrix}
+	\]
+	
+	Thus:
+	
+	\[
+	\boxed{
+		w_{A|C_1}=
+		\begin{bmatrix}
+			\frac47\\
+			\frac27\\
+			\frac17
+		\end{bmatrix}
+		=
+		\begin{bmatrix}
+			0.571429\\
+			0.285714\\
+			0.142857
+		\end{bmatrix}
+	}
+	\]
+	
+	This vector indicates that with respect to lifecycle cost, the first alternative has the highest priority.
+	
+	\paragraph{Second Matrix: Alternatives wrt Dispatch Efficiency \& Scalability ($C_2$)}
+	
+	Given matrix:
+	
+	\[
+	M_{A|C_2}=
+	\begin{bmatrix}
+		1&\frac12&2\\
+		2&1&2\\
+		\frac12&\frac12&1
+	\end{bmatrix}
+	\]
+	
+	Row geometric means:
+	
+	\[
+	GM_1=
+	\left(1\times\frac12\times2\right)^{1/3}=1
+	\]
+	
+	\[
+	GM_2=(2\times1\times2)^{1/3}
+	=\sqrt[3]{4}
+	\]
+	
+	\[
+	GM_3=
+	\left(\frac12\times\frac12\times1\right)^{1/3}
+	=\sqrt[3]{\frac14}
+	\]
+	
+	So:
+	
+	\[
+	GM=
+	\begin{bmatrix}
+		1\\
+		\sqrt[3]{4}\\
+		\sqrt[3]{\frac14}
+	\end{bmatrix}
+	\]
+	
+	Sum of geometric means:
+	
+	\[
+	S=
+	1+\sqrt[3]{4}+\sqrt[3]{\frac14}
+	\]
+	
+	Consequently, the priority vector is:
+	
+	\[
+	\boxed{
+		w_{A|C_2}
+		=
+		\frac{1}{S}
+		\begin{bmatrix}
+			1\\
+			\sqrt[3]{4}\\
+			\sqrt[3]{\frac14}
+		\end{bmatrix}
+	}
+	\]
+	
+	Numerically:
+	
+	\[
+	\boxed{
+		w_{A|C_2}=
+		\begin{bmatrix}
+			0.310814\\
+			0.493386\\
+			0.195800
+		\end{bmatrix}
+	}
+	\]
+	
+	Hence, the second alternative has the highest priority with respect to dispatch efficiency and scalability.
+	
+	\paragraph{Third Matrix: Alternatives wrt Environmental \& Safety Risk ($C_3$)}
+	
+	Pairwise comparison matrix:
+	
+	\[
+	M_{A|C_3}=
+	\begin{bmatrix}
+		1&\frac14&\frac12\\
+		4&1&2\\
+		2&\frac12&1
+	\end{bmatrix}
+	\]
+	
+	Row geometric means:
+	
+	\[
+	GM_1=
+	\left(1\times\frac14\times\frac12\right)^{1/3}
+	=\frac12
+	\]
+	
+	\[
+	GM_2=(4\times1\times2)^{1/3}=2
+	\]
+	
+	\[
+	GM_3=
+	\left(2\times\frac12\times1\right)^{1/3}=1
+	\]
+	
+	So:
+	
+	\[
+	GM=
+	\begin{bmatrix}
+		\frac12\\2\\1
+	\end{bmatrix}
+	\]
+	
+	Sum:
+	
+	\[
+	S=\frac12+2+1=\frac72
+	\]
+	
+	Therefore:
+	
+	\[
+	\boxed{
+		w_{A|C_3}
+		=
+		\begin{bmatrix}
+			\frac17\\
+			\frac47\\
+			\frac27
+		\end{bmatrix}
+		=
+		\begin{bmatrix}
+			0.142857\\
+			0.571429\\
+			0.285714
+		\end{bmatrix}
+	}
+	\]
+	
+	On this criterion as well, the second alternative has the highest priority.
+	
+	\paragraph{(b) Criteria with Respect to Alternatives ($W_{CA}$, Feedback)}
+	
+	Here the comparison direction is reversed: we compare criteria with respect to each alternative, representing feedback from alternatives to criteria.
+	
+	\paragraph{Fourth Matrix: Criteria wrt First Alternative ($A_1$, LFP)}
+	
+	Given matrix:
+	
+	\[
+	M_{C|A_1}=
+	\begin{bmatrix}
+		1&4&2\\
+		\frac14&1&\frac12\\
+		\frac12&2&1
+	\end{bmatrix}
+	\]
+	
+	Row geometric means:
+	
+	\[
+	GM_1=(1\times4\times2)^{1/3}=2
+	\]
+	
+	\[
+	GM_2=
+	\left(\frac14\times1\times\frac12\right)^{1/3}
+	=\frac12
+	\]
+	
+	\[
+	GM_3=
+	\left(\frac12\times2\times1\right)^{1/3}=1
+	\]
+	
+	So:
+	
+	\[
+	GM=
+	\begin{bmatrix}
+		2\\\frac12\\1
+	\end{bmatrix}
+	\]
+	
+	Sum:
+	
+	\[
+	S=2+\frac12+1=\frac72
+	\]
+	
+	Therefore:
+	
+	\[
+	\boxed{
+		w_{C|A_1}=
+		\begin{bmatrix}
+			\frac47\\
+			\frac17\\
+			\frac27
+		\end{bmatrix}
+		=
+		\begin{bmatrix}
+			0.571429\\
+			0.142857\\
+			0.285714
+		\end{bmatrix}
+	}
+	\]
+	
+	\paragraph{Fifth Matrix: Criteria wrt Second Alternative ($A_2$, VRFB)}
+	
+	Given matrix:
+	
+	\[
+	M_{C|A_2}=
+	\begin{bmatrix}
+		1&\frac12&2\\
+		2&1&4\\
+		\frac12&\frac14&1
+	\end{bmatrix}
+	\]
+	
+	Row geometric means:
+	
+	\[
+	GM_1=
+	\left(1\times\frac12\times2\right)^{1/3}=1
+	\]
+	
+	\[
+	GM_2=(2\times1\times4)^{1/3}=2
+	\]
+	
+	\[
+	GM_3=
+	\left(\frac12\times\frac14\times1\right)^{1/3}
+	=\frac12
+	\]
+	
+	So:
+	
+	\[
+	GM=
+	\begin{bmatrix}
+		1\\2\\\frac12
+	\end{bmatrix}
+	\]
+	
+	Sum:
+	
+	\[
+	S=1+2+\frac12=\frac72
+	\]
+	
+	Therefore:
+	
+	\[
+	\boxed{
+		w_{C|A_2}=
+		\begin{bmatrix}
+			\frac27\\
+			\frac47\\
+			\frac17
+		\end{bmatrix}
+		=
+		\begin{bmatrix}
+			0.285714\\
+			0.571429\\
+			0.142857
+		\end{bmatrix}
+	}
+	\]
+	
+	\paragraph{Sixth Matrix: Criteria wrt Third Alternative ($A_3$, GHS)}
+	
+	Given matrix:
+	
+	\[
+	M_{C|A_3}=
+	\begin{bmatrix}
+		1&2&\frac12\\
+		\frac12&1&\frac14\\
+		2&4&1
+	\end{bmatrix}
+	\]
+	
+	Row geometric means:
+	
+	\[
+	GM_1=
+	\left(1\times2\times\frac12\right)^{1/3}=1
+	\]
+	
+	\[
+	GM_2=
+	\left(\frac12\times1\times\frac14\right)^{1/3}
+	=\frac12
+	\]
+	
+	\[
+	GM_3=(2\times4\times1)^{1/3}=2
+	\]
+	
+	So:
+	
+	\[
+	GM=
+	\begin{bmatrix}
+		1\\\frac12\\2
+	\end{bmatrix}
+	\]
+	
+	Sum:
+	
+	\[
+	S=1+\frac12+2=\frac72
+	\]
+	
+	Therefore:
+	
+	\[
+	\boxed{
+		w_{C|A_3}=
+		\begin{bmatrix}
+			\frac27\\
+			\frac17\\
+			\frac47
+		\end{bmatrix}
+		=
+		\begin{bmatrix}
+			0.285714\\
+			0.142857\\
+			0.571429
+		\end{bmatrix}
+	}
+	\]
+	
+	\paragraph{Summary of Local Priority Vectors}
+	
+	To avoid ambiguity in subsequent steps, we summarize all obtained priority vectors below:
+	
+	\[
+	\begin{array}{c|ccc}
+		\text{Matrix}
+		&A_1&A_2&A_3\\ \hline
+		M_{A|C_1}
+		&0.571429&0.285714&0.142857\\
+		M_{A|C_2}
+		&0.310814&0.493386&0.195800\\
+		M_{A|C_3}
+		&0.142857&0.571429&0.285714
+	\end{array}
+	\]
+	
+	The next table shows criteria weights with respect to each alternative:
+	
+	\[
+	\begin{array}{c|ccc}
+		\text{Matrix}
+		&C_1&C_2&C_3\\ \hline
+		M_{C|A_1}
+		&0.571429&0.142857&0.285714\\
+		M_{C|A_2}
+		&0.285714&0.571429&0.142857\\
+		M_{C|A_3}
+		&0.285714&0.142857&0.571429
+	\end{array}
+	\]
+	
+	% ---------------------------------------------------------
+	\subsubsection{\texorpdfstring{\textcolor{green!50!black}{Step 3: Consistency Check for Matrix wrt $C_2$}}{Step 3: Consistency Check for Matrix wrt C2}}
+	% ---------------------------------------------------------
+	
+	After extracting the priority vectors, we check the consistency of the judgments. According to the problem statement, we verify consistency for the matrix wrt $C_2$ ($RI_3 = 0.58$).
+	
+	Matrix under review:
+	
+	\[
+	M_{A|C_2}=
+	\begin{bmatrix}
+		1&\frac12&2\\
+		2&1&2\\
+		\frac12&\frac12&1
+	\end{bmatrix}
+	\]
+	
+	Obtained priority vector:
+	
+	\[
+	w=
+	\begin{bmatrix}
+		0.310814\\
+		0.493386\\
+		0.195800
+	\end{bmatrix}
+	\]
+	
+	To find the principal eigenvalue, we first compute the product of the comparison matrix and the priority vector:
+	
+	\[
+	Mw=
+	\begin{bmatrix}
+		1&\frac12&2\\
+		2&1&2\\
+		\frac12&\frac12&1
+	\end{bmatrix}
+	\begin{bmatrix}
+		0.310814\\
+		0.493386\\
+		0.195800
+	\end{bmatrix}
+	\]
+	
+	Thus:
+	
+	\[
+	Mw\approx
+	\begin{bmatrix}
+		0.949107\\
+		1.506614\\
+		0.597900
+	\end{bmatrix}
+	\]
+	
+	Dividing each entry of $Mw$ by the corresponding entry of $w$:
+	
+	\[
+	\lambda_i=
+	\frac{(Mw)_i}{w_i}
+	\]
+	
+	gives:
+	
+	\[
+	\begin{aligned}
+		\lambda_1&\approx
+		\frac{0.949107}{0.310814}
+		=3.053622\\
+		\lambda_2&\approx
+		\frac{1.506614}{0.493386}
+		=3.053622\\
+		\lambda_3&\approx
+		\frac{0.597900}{0.195800}
+		=3.053622
+	\end{aligned}
+	\]
+	
+	Therefore:
+	
+	\[
+	\boxed{
+		\lambda_{\max}\approx3.053622
+	}
+	\]
+	
+	Now we compute the Consistency Index:
+	
+	\[
+	CI=
+	\frac{\lambda_{\max}-n}{n-1}
+	\]
+	
+	With $n=3$:
+	
+	\[
+	CI=
+	\frac{3.053622-3}{3-1}
+	\]
+	
+	\[
+	\boxed{
+		CI\approx0.026811
+	}
+	\]
+	
+	Given the random index for $n=3$:
+	
+	\[
+	RI_3=0.58
+	\]
+	
+	the Consistency Ratio is:
+	
+	\[
+	CR=\frac{CI}{RI_3}
+	\]
+	
+	\[
+	CR=\frac{0.026811}{0.58}
+	\]
+	
+	\[
+	\boxed{
+		CR\approx0.046225
+	}
+	\]
+	
+	Since:
+	
+	\[
+	CR<0.10
+	\]
+	
+	the judgments in this matrix are sufficiently consistent and require no revision.
+	
+	\textbf{Interpretation:} The resulting value shows low inconsistency in the comparisons wrt dispatch efficiency and scalability, so the extracted priority vector can be used in subsequent steps.
+	
+	% ---------------------------------------------------------
+	\subsubsection{\texorpdfstring{\textcolor{green!50!black}{Step 4: Unweighted Supermatrix}}{Step 4: Unweighted Supermatrix}}
+	% ---------------------------------------------------------
+	
+	In this step, the local priority vectors are placed into the corresponding blocks of the supermatrix.
+	
+	Given the element ordering:
+	
+	\[
+	(C_1,C_2,C_3,A_1,A_2,A_3)
+	\]
+	
+	the supermatrix structure is:
+	
+	\[
+	W=
+	\begin{bmatrix}
+		W_{CC}&W_{CA}\\
+		W_{AC}&W_{AA}
+	\end{bmatrix}
+	\]
+	
+	Because there is no inner dependence in this part:
+	
+	\[
+	W_{CC}=0_{3\times3}
+	\]
+	
+	\[
+	W_{AA}=0_{3\times3}
+	\]
+	
+	Block $W_{AC}$ contains the priorities of alternatives wrt criteria:
+	
+	\[
+	W_{AC}=
+	\begin{bmatrix}
+		|&|&|\\
+		w_{A|C_1}&w_{A|C_2}&w_{A|C_3}\\
+		|&|&|
+	\end{bmatrix}
+	\]
+	
+	Thus:
+	
+	\[
+	\boxed{
+		W_{AC}=
+		\begin{bmatrix}
+			0.571429&0.310814&0.142857\\
+			0.285714&0.493386&0.571429\\
+			0.142857&0.195800&0.285714
+		\end{bmatrix}
+	}
+	\]
+	
+	Similarly, block $W_{CA}$ contains the priorities of criteria wrt alternatives:
+	
+	\[
+	W_{CA}=
+	\begin{bmatrix}
+		|&|&|\\
+		w_{C|A_1}&w_{C|A_2}&w_{C|A_3}\\
+		|&|&|
+	\end{bmatrix}
+	\]
+	
+	Thus:
+	
+	\[
+	\boxed{
+		W_{CA}=
+		\begin{bmatrix}
+			0.571429&0.285714&0.285714\\
+			0.142857&0.571429&0.142857\\
+			0.285714&0.142857&0.571429
+		\end{bmatrix}
+	}
+	\]
+	
+	Consequently, the unweighted supermatrix is:
+	
+	\[
+	\boxed{
+		W=
+		\begin{bmatrix}
+			0_{3\times3}&W_{CA}\\
+			W_{AC}&0_{3\times3}
+		\end{bmatrix}
+	}
+	\]
+	
+	or numerically:
+	
+	\[
+	W=
+	\begin{bmatrix}
+		0&0&0&0.571429&0.285714&0.285714\\
+		0&0&0&0.142857&0.571429&0.142857\\
+		0&0&0&0.285714&0.142857&0.571429\\
+		0.571429&0.310814&0.142857&0&0&0\\
+		0.285714&0.493386&0.571429&0&0&0\\
+		0.142857&0.195800&0.285714&0&0&0
+	\end{bmatrix}
+	\]
+	
+	\paragraph{Column Normalization Check}
+	
+	Each local priority vector is normalized to sum to $1$, so:
+	
+	\[
+	\sum_{i=1}^{3}(W_{AC})_{ij}=1
+	\]
+	
+	and:
+	
+	\[
+	\sum_{i=1}^{3}(W_{CA})_{ij}=1
+	\]
+	
+	Hence, each of the six columns of the supermatrix sums to $1$:
+	
+	\[
+	\boxed{
+		\sum_{i=1}^{6}W_{ij}=1
+		\qquad j=1,\ldots,6
+	}
+	\]
+	
+	Thus, $W$ is column-stochastic.
+	
+	% ---------------------------------------------------------
+	\subsubsection{\texorpdfstring{\textcolor{green!50!black}{Step 5: Cluster Weighting and Weighted Supermatrix}}{Step 5: Cluster Weighting and Weighted Supermatrix}}
+	% ---------------------------------------------------------
+	
+	In general ANP, after forming the unweighted supermatrix, the relative importance of influencing clusters is specified. Denoting the cluster weight matrix by $C$, in this problem each cluster is influenced by only one other cluster:
+	
+	\begin{itemize}
+		\item The alternatives cluster is influenced only by the criteria cluster.
+		\item The criteria cluster is influenced only by the alternatives cluster.
+	\end{itemize}
+	
+	Hence each column of the cluster weight matrix has a single active influencing cluster with weight $1$:
+	
+	\[
+	C=
+	\begin{bmatrix}
+		0&1\\
+		1&0
+	\end{bmatrix}
+	\]
+	
+	with clusters ordered as $(C,A)$. Scaling each block by $\overline{W}_{ij} = c_{ij}W_{ij}$ gives:
+	
+	\[
+	\overline W_{CA}=W_{CA}, \qquad \overline W_{AC}=W_{AC}
+	\]
+	
+	so:
+	
+	\[
+	\boxed{
+		\overline W=
+		\begin{bmatrix}
+			0&W_{CA}\\
+			W_{AC}&0
+		\end{bmatrix}
+		=W
+	}
+	\]
+	
+	\paragraph{Interpretation}
+	
+	Here, cluster weighting leaves the supermatrix unchanged because each cluster receives influence from only one other cluster with weight $1$, so the unweighted and weighted supermatrices coincide.
+	
+	% ---------------------------------------------------------
+	\subsubsection{\texorpdfstring{\textcolor{green!50!black}{Step 6: Periodicity and Ces\`aro Limit}}{Step 6: Periodicity and Cesaro Limit}}
+	% ---------------------------------------------------------
+	
+	The goal of this step is to determine the steady-state priorities of the network. In general, successive powers $\overline{W}^{\,k}$ are examined, and if the direct limit
+	
+	\[
+	W^\infty=
+	\lim_{k\rightarrow\infty}\overline W^{\,k}
+	\]
+	
+	exists, it yields the limit priorities. Here, however, the bipartite structure prevents direct convergence.
+	
+	\paragraph{Period-2 Cyclicity of the Network}
+	
+	Because the diagonal blocks are zero, there are no direct transitions within a cluster:
+	
+	\begin{itemize}
+		\item In one step, mass moves from criteria to alternatives or from alternatives to criteria.
+		\item In two steps, it returns to the originating cluster.
+		\item In three steps, it is back in the opposite cluster.
+	\end{itemize}
+	
+	Computing $\overline{W}^2$:
+	
+	\[
+	\overline W^2=
+	\begin{bmatrix}
+		0&W_{CA}\\
+		W_{AC}&0
+	\end{bmatrix}
+	\begin{bmatrix}
+		0&W_{CA}\\
+		W_{AC}&0
+	\end{bmatrix}
+	=
+	\boxed{
+		\begin{bmatrix}
+			W_{CA}W_{AC}&0\\
+			0&W_{AC}W_{CA}
+		\end{bmatrix}
+	}
+	\]
+	
+	and $\overline{W}^3$:
+	
+	\[
+	\overline W^3=
+	\overline W^2\overline W
+	=
+	\boxed{
+		\begin{bmatrix}
+			0&W_{CA}W_{AC}W_{CA}\\
+			W_{AC}W_{CA}W_{AC}&0
+		\end{bmatrix}
+	}
+	\]
+	
+	In general, even and odd powers behave differently:
+	
+	\[
+	\overline W^{2k}=
+	\begin{bmatrix}
+		(W_{CA}W_{AC})^k&0\\
+		0&(W_{AC}W_{CA})^k
+	\end{bmatrix},
+	\qquad
+	\overline W^{2k+1}=
+	\begin{bmatrix}
+		0&(W_{CA}W_{AC})^kW_{CA}\\
+		(W_{AC}W_{CA})^kW_{AC}&0
+	\end{bmatrix}.
+	\]
+	
+	Even when within-cluster distributions stabilize, total priority mass alternates between clusters on even and odd steps, so:
+	
+	\[
+	\boxed{
+		\lim_{k\rightarrow\infty}\overline W^{\,k}
+		\quad\text{does not exist.}
+	}
+	\]
+	
+	\paragraph{Ces\`aro Averaging}
+	
+	To resolve period-2 cyclicity, we compute the Ces\`aro limit:
+	
+	\[
+	\boxed{
+		\overline W_{\mathrm{Ces\grave{a}ro}}
+		=
+		\lim_{N\rightarrow\infty}
+		\frac{1}{N}
+		\sum_{r=1}^{N}\overline W^{\,r}
+	}
+	\]
+	
+	which averages even and odd powers to yield a well-defined steady-state matrix.
+	
+	\paragraph{Computing $P_A = W_{AC}W_{CA}$}
+	
+	Every two steps complete a full cycle between clusters. Defining:
+	
+	\[
+	\boxed{
+		P_A=W_{AC}W_{CA}
+	}
+	\]
+	
+	we substitute our numerical blocks:
+	
+	\[
+	P_A=
+	\begin{bmatrix}
+		0.571429&0.310814&0.142857\\
+		0.285714&0.493386&0.571429\\
+		0.142857&0.195800&0.285714
+	\end{bmatrix}
+	\begin{bmatrix}
+		0.571429&0.285714&0.285714\\
+		0.142857&0.571429&0.142857\\
+		0.285714&0.142857&0.571429
+	\end{bmatrix}
+	\]
+	
+	Multiplying gives:
+	
+	\[
+	\boxed{
+		P_A\approx
+		\begin{bmatrix}
+			0.411749&0.361281&0.289300\\
+			0.397014&0.445200&0.478647\\
+			0.191237&0.193519&0.232053
+		\end{bmatrix}
+	}
+	\]
+	
+	Since both $W_{AC}$ and $W_{CA}$ are column-stochastic, $P_A$ is also column-stochastic ($\sum_{i=1}^{3}(P_A)_{ij}=1$).
+	
+	\paragraph{Steady-State Alternative Priorities $\pi_A$ and Criteria Weights $\pi_C$}
+	
+	We solve $P_A\pi_A = \pi_A$ subject to $\sum_{i=1}^{3}\pi_{A,i}=1$, i.e., $(P_A - I)\pi_A = 0$:
+	
+	\[
+	\begin{bmatrix}
+		-0.588251&0.361281&0.289300\\
+		0.397014&-0.554800&0.478647\\
+		0.191237&0.193519&-0.767947
+	\end{bmatrix}
+	\begin{bmatrix}
+		\pi_{A,1}\\
+		\pi_{A,2}\\
+		\pi_{A,3}
+	\end{bmatrix}
+	=
+	\begin{bmatrix}
+		0\\0\\0
+	\end{bmatrix},
+	\qquad
+	\pi_{A,1}+\pi_{A,2}+\pi_{A,3}=1.
+	\]
+	
+	This yields:
+	
+	\[
+	\boxed{
+		\pi_A=
+		\begin{bmatrix}
+			0.365291\\
+			0.434301\\
+			0.200408
+		\end{bmatrix}
+	}
+	\]
+	
+	Next, we compute the steady-state criteria weights via $\pi_C = W_{CA}\pi_A$:
+	
+	\[
+	\pi_C=
+	\begin{bmatrix}
+		0.571429&0.285714&0.285714\\
+		0.142857&0.571429&0.142857\\
+		0.285714&0.142857&0.571429
+	\end{bmatrix}
+	\begin{bmatrix}
+		0.365291\\
+		0.434301\\
+		0.200408
+	\end{bmatrix}
+	=
+	\boxed{
+		\begin{bmatrix}
+			0.390083\\
+			0.328986\\
+			0.280931
+		\end{bmatrix}
+	}
+	\]
+	
+	with $\sum_{i=1}^{3}\pi_{C,i}=1$.
+	
+	\paragraph{Global Normalization and $6\times6$ Ces\`aro Limit Supermatrix $\overline{W}$}
+	
+	In this bipartite network, steady-state mass splits equally ($1/2$ and $1/2$) between the two clusters:
+	
+	\[
+	\sum_{i=1}^{3}g_{C,i}=
+	\sum_{i=1}^{3}g_{A,i}
+	=\frac12,
+	\qquad
+	g=
+	\frac12
+	\begin{bmatrix}
+		\pi_C\\
+		\pi_A
+	\end{bmatrix}
+	=
+	\boxed{
+		\begin{bmatrix}
+			0.195042\\
+			0.164493\\
+			0.140465\\
+			0.182646\\
+			0.217151\\
+			0.100204
+		\end{bmatrix}
+	}.
+	\]
+	
+	Therefore, the full $6\times6$ Ces\`aro limit supermatrix is:
+	
+	\[
+	\overline W_{\mathrm{Ces\grave{a}ro}}
+	=
+	\begin{bmatrix}
+		g&g&g&g&g&g
+	\end{bmatrix}
+	\]
+	
+	\[
+	\boxed{
+		\overline W_{\mathrm{Ces\grave{a}ro}}
+		\approx
+		\begin{bmatrix}
+			0.195042&0.195042&0.195042&0.195042&0.195042&0.195042\\
+			0.164493&0.164493&0.164493&0.164493&0.164493&0.164493\\
+			0.140465&0.140465&0.140465&0.140465&0.140465&0.140465\\
+			0.182646&0.182646&0.182646&0.182646&0.182646&0.182646\\
+			0.217151&0.217151&0.217151&0.217151&0.217151&0.217151\\
+			0.100204&0.100204&0.100204&0.100204&0.100204&0.100204
+		\end{bmatrix}
+	}
+	\]
+	
+	\paragraph{Final Ranking of $A_1, A_2, A_3$}
+	
+	From the alternative priorities ($0.365291$, $0.434301$, $0.200408$, or global components $0.182646$, $0.217151$, $0.100204$):
+	
+	\[
+	A_2>A_1>A_3
+	\]
+	
+	\[
+	\boxed{
+		\begin{aligned}
+			\text{Rank 1:}\quad&A_2
+			&&\text{Vanadium Redox Flow Battery (VRFB)}\\
+			\text{Rank 2:}\quad&A_1
+			&&\text{Lithium-Iron-Phosphate Battery (LFP)}\\
+			\text{Rank 3:}\quad&A_3
+			&&\text{Green Hydrogen Storage (GHS)}
+		\end{aligned}
+	}
+	\]
+	
+	% =========================================================
+	% PART B
+	% =========================================================
+	\subsection{\texorpdfstring{\textcolor{blue!75!black}{Part B -- Breaking Cyclicity via Inner Dependence}}{Part B -- Breaking Cyclicity via Inner Dependence}}
+	% ---------------------------------------------------------
+	
+	Now we introduce inner dependence among criteria ($C \rightarrow C$): lifecycle cost ($C_1$) is influenced by efficiency and risk, efficiency ($C_2$) depends on cost and risk, and safety risk ($C_3$) depends on cost and efficiency. With
+	
+	\[
+	W_{CC}=
+	\begin{bmatrix}
+		0&0.70&0.80\\
+		0.40&0&0.20\\
+		0.60&0.30&0
+	\end{bmatrix},
+	\qquad
+	w_{CC}=0.50,
+	\qquad
+	w_{AC}=0.50,
+	\]
+	
+	the new weighted supermatrix is:
+	
+	\[
+	\boxed{
+		W'=
+		\begin{bmatrix}
+			0.50W_{CC}&W_{CA}\\
+			0.50W_{AC}&0
+		\end{bmatrix}
+	}
+	\]
+	
+	% ---------------------------------------------------------
+	\subsubsection{\texorpdfstring{\textcolor{green!50!black}{Step 1: Column-Stochasticity of $W'$}}{Step 1: Column-Stochasticity of W'}}
+	% ---------------------------------------------------------
+	
+	In $W_{CC}$, each column sums to $1$:
+	\[
+	0+0.40+0.60=1, \qquad
+	0.70+0+0.30=1, \qquad
+	0.80+0.20+0=1,
+	\]
+	so $\mathbf{1}^{T}W_{CC}=\mathbf{1}^{T}$, while $\mathbf{1}^{T}W_{AC}=\mathbf{1}^{T}$ and $\mathbf{1}^{T}W_{CA}=\mathbf{1}^{T}$.
+	
+	For the first three columns (criteria $j=1,2,3$), each column sum is:
+	\[
+	\sum_{i=1}^{3}(0.50W_{CC})_{ij}
+	+
+	\sum_{i=1}^{3}(0.50W_{AC})_{ij}
+	=0.50(1)+0.50(1)=1.
+	\]
+	
+	For the last three columns (alternatives $j=4,5,6$), only the block $W_{CA}$ is nonzero, so $\sum_{i=1}^{3}(W_{CA})_{ij}=1$. Thus:
+	
+	\[
+	\boxed{
+		\sum_{i=1}^{6}W'_{ij}=1
+		\qquad j=1,\ldots,6
+	}
+	\]
+	
+	confirming that $W'$ is column-stochastic.
+	
+	% ---------------------------------------------------------
+	\subsubsection{\texorpdfstring{\textcolor{green!50!black}{Step 2: Aperiodicity via Directed Cycle Lengths}}{Step 2: Aperiodicity via Directed Cycle Lengths}}
+	% ---------------------------------------------------------
+	
+	With off-diagonal entries of $W_{CC}$ strictly positive, directed cycles of different lengths exist within $C$, for example a $2$-cycle:
+	\[
+	C_1\rightarrow C_2\rightarrow C_1
+	\]
+	and a $3$-cycle:
+	\[
+	C_1\rightarrow C_2\rightarrow C_3\rightarrow C_1.
+	\]
+	Hence the greatest common divisor of directed cycle lengths is:
+	\[
+	\gcd(2,3)=1.
+	\]
+	Therefore, $W'$ is \textbf{aperiodic}. Since $W_{AC}$ and $W_{CA}$ also have positive entries, the network remains \textbf{irreducible} (primitive). By the Perron--Frobenius theorem for primitive column-stochastic matrices:
+	\[
+	\boxed{
+		\lim_{k\rightarrow\infty}(W')^k
+		\quad\text{exists directly}
+	}
+	\]
+	without requiring Ces\`aro averaging.
+	
+	% ---------------------------------------------------------
+	\subsubsection{\texorpdfstring{\textcolor{green!50!black}{Step 3: Cluster Mass Split ($2/3$ and $1/3$)}}{Step 3: Cluster Mass Split (2/3 and 1/3)}}
+	% ---------------------------------------------------------
+	
+	Let $\pi' = [\pi'_C; \pi'_A]$ satisfy $W'\pi' = \pi'$ and $\mathbf{1}^T\pi'_C + \mathbf{1}^T\pi'_A = 1$. The block equations give:
+	\[
+	0.50W_{CC}\pi'_C + W_{CA}\pi'_A = \pi'_C, \qquad
+	\boxed{\pi'_A = 0.50W_{AC}\pi'_C}.
+	\]
+	
+	Multiplying $\pi'_A = 0.50W_{AC}\pi'_C$ on the left by $\mathbf{1}^T$ and using column-stochasticity of $W_{AC}$ ($\mathbf{1}^T W_{AC} = \mathbf{1}^T$):
+	\[
+	\mathbf{1}^T\pi'_A = 0.50\mathbf{1}^T W_{AC}\pi'_C = 0.50\mathbf{1}^T\pi'_C.
+	\]
+	Since $\mathbf{1}^T\pi'_C + \mathbf{1}^T\pi'_A = 1$, we obtain $1.50\,\mathbf{1}^T\pi'_C = 1$, hence:
+	\[
+	\boxed{\sum_{i=1}^{3}\pi'_{C,i} = \frac{2}{3}}
+	\qquad\text{and}\qquad
+	\boxed{\sum_{i=1}^{3}\pi'_{A,i} = \frac{1}{3}}
+	\]
+	(compared to $1/2$ and $1/2$ in Part A's Ces\`aro limit).
+	
+	% ---------------------------------------------------------
+	\subsubsection{\texorpdfstring{\textcolor{green!50!black}{Step 4: Normalized Priorities $\widetilde{\pi}'_C$, $\widetilde{\pi}'_A$ and Comparison with Part A}}{Step 4: Normalized Priorities and Comparison with Part A}}
+	% ---------------------------------------------------------
+	
+	Substituting $\pi'_A = 0.50W_{AC}\pi'_C$ into $\pi'_C = 0.50W_{CC}\pi'_C + W_{CA}\pi'_A$ yields:
+	\[
+	\pi'_C = \left(0.50W_{CC} + 0.50W_{CA}W_{AC}\right)\pi'_C.
+	\]
+	Defining $\widetilde{\pi}'_C = \frac{\pi'_C}{2/3}$ so that $\sum_{i=1}^{3}\widetilde{\pi}'_{C,i} = 1$, it satisfies:
+	\[
+	\boxed{
+		\widetilde{\pi}'_C = \left(0.50W_{CC} + 0.50W_{CA}W_{AC}\right)\widetilde{\pi}'_C
+	}.
+	\]
+	
+	Computing
+	\[
+	W_{CA}W_{AC} \approx
+	\begin{bmatrix}
+		0.44897959&0.3745182&0.32653061\\
+		0.26530612&0.35430827&0.3877551\\
+		0.28571429&0.27117353&0.28571429
+	\end{bmatrix},
+	\]
+	we form $Q_C = 0.50W_{CC} + 0.50W_{CA}W_{AC}$:
+	\[
+	\boxed{
+		Q_C\approx
+		\begin{bmatrix}
+			0.2244898&0.5372591&56326531\\
+			0.33265306&0.17715414 &0.29387755\\
+			0.44285714&0.28558677 &0.14285714
+		\end{bmatrix}
+	}.
+	\]
+	
+	Solving $(Q_C - I)\widetilde{\pi}'_C = 0$ with $\sum_{i=1}^{3}\widetilde{\pi}'_{C,i}=1$ gives:
+	\[
+	\boxed{
+		\widetilde\pi'_C=
+		\begin{bmatrix}
+			0.41533957\\
+			0.27758221\\
+			0.30707822
+		\end{bmatrix}
+	}
+	\qquad (C_1 > C_3 > C_2).
+	\]
+	
+	Since $\pi'_A = 0.50W_{AC}\pi'_C$ and $\pi'_C = \frac{2}{3}\widetilde{\pi}'_C$, dividing $\pi'_A$ by $1/3$ gives:
+	\[
+	\boxed{\widetilde\pi'_A = W_{AC}\widetilde\pi'_C}
+	\]
+	
+	\[
+	\widetilde\pi'_A=
+	\begin{bmatrix}
+		0.571429&0.310814&0.142857\\
+		0.285714&0.493386&0.571429\\
+		0.142857&0.195800&0.285714
+	\end{bmatrix}
+	\begin{bmatrix}
+		0.41533957\\
+		0.27758221\\
+		0.30707822
+	\end{bmatrix}
+	=
+	\boxed{
+		\begin{bmatrix}
+			0.36748156\\
+			0.43109688\\
+			0.20142155
+		\end{bmatrix}
+	}
+	\qquad (A_2 > A_1 > A_3).
+	\]
+	
+	The global stationary vector is:
+	\[
+	\pi'_C = \frac{2}{3}\widetilde{\pi}'_C =
+	\begin{bmatrix}
+		0.27689305\\
+		0.18505481\\
+		0.20471881 
+	\end{bmatrix},
+	\qquad
+	\pi'_A = \frac{1}{3}\widetilde{\pi}'_A =
+	\begin{bmatrix}
+		0.12249385\\
+		0.14369896\\
+		0.06714052
+	\end{bmatrix},
+	\qquad
+	\boxed{
+		\pi'=
+		\begin{bmatrix}
+			0.27689305\\
+			0.18505481\\
+			0.20471881\\
+			0.12249385\\
+			0.14369896\\
+			0.06714052
+		\end{bmatrix}
+	}
+	\]
+	with $\lim_{k\to\infty}(W')^k = \pi'\mathbf{1}^T$.
+	
+	\paragraph{Comparison with Part A}
+	
+	\[
+	\begin{array}{c|cc}
+		\text{Normalized Criteria} & \text{Part A} & \text{Part B} \\ \hline
+		C_1 & 0.390083 & 0.415340 \\
+		C_2 & 0.328986 & 0.277582 \\
+		C_3 & 0.280931 & 0.307078
+	\end{array}
+	\qquad
+	\begin{array}{c|cc}
+		\text{Normalized Alternatives} & \text{Part A} & \text{Part B} \\ \hline
+		A_1 & 0.365291 & 0.367482 \\
+		A_2 & 0.434301 & 0.431097 \\
+		A_3 & 0.200408 & 0.201422
+	\end{array}
+	\]
+	
+	Adding inner dependence among criteria shifts cluster mass from $(0.50, 0.50)$ in Part A to $(2/3, 1/3)$ in Part B and swaps the normalized criteria order from $C_1 > C_2 > C_3$ to $C_1 > C_3 > C_2$, while the alternative ranking $A_2 > A_1 > A_3$ remains unchanged (with $A_2$ shifting slightly from $0.434301$ to $0.431097$).
+	
+	\vspace{1.2em}
+	\hrule
+	\vspace{1.0em}
+	
+% =========================================================
+% QUESTION 3 -- Full-Scale ANP Network in Super Decisions
+% =========================================================
+\section{\texorpdfstring{\textcolor{DarkRed}{Question 3 -- Full-Scale ANP Network in Super Decisions}}{Question 3 -- Full-Scale ANP Network in Super Decisions}}
+
+\subsection{Network Definition, Clusters, and Element Ordering}
+
+The objective is to select the most suitable smart manufacturing architecture accounting for inner/inter-cluster dependencies among criteria and feedback from alternatives to criteria. Four clusters are ordered as:
+\[
+\mathcal{C}_E=(\mathrm{CAPEX},\mathrm{MAINT},\mathrm{INTEG}),\quad
+\mathcal{C}_T=(\mathrm{FLEX},\mathrm{THRU},\mathrm{REL}),
+\]
+\[
+\mathcal{C}_R=(\mathrm{CYB},\mathrm{SKL}),\quad
+\mathcal{C}_A=(\mathrm{Sys1},\mathrm{Sys2},\mathrm{Sys3},\mathrm{Sys4}).
+\]
+Thus, the fixed $12$-element order across rows and columns of all $12\times12$ supermatrices is:
+\[
+\boxed{
+	(\mathrm{CAPEX},\mathrm{MAINT},\mathrm{INTEG},
+	\mathrm{FLEX},\mathrm{THRU},\mathrm{REL},
+	\mathrm{CYB},\mathrm{SKL},
+	\mathrm{Sys1},\mathrm{Sys2},\mathrm{Sys3},\mathrm{Sys4})
+}.
+\]
+In the column-stochastic supermatrix convention, column $j$ holds the normalized priority vector of elements influencing (or compared with respect to) element $j$.
+
+\subsection{Dependency Structure and Network Diagram}
+
+Each of the $8$ criteria elements connects to all $4$ alternatives ($E,T,R \to A$), alongside the specified criteria interdependencies and feedback from all $4$ alternatives to $T$ and $R$.
+
+\begin{center}
+	\begin{tikzpicture}[
+		cl/.style={draw,rounded corners,align=center,minimum width=3.0cm,
+			minimum height=1.15cm,font=\small},
+		ar/.style={-{Stealth[length=2.2mm]},thick},
+		node distance=2.4cm and 2.8cm
+		]
+		\node[cl] (E) {Economic Cluster $E$\\[-1mm]$\mathrm{CAPEX,MAINT,INTEG}$};
+		\node[cl,right=of E] (T) {Technical Cluster $T$\\[-1mm]$\mathrm{FLEX,THRU,REL}$};
+		\node[cl,below=of E] (R) {Risk \& Workforce $R$\\[-1mm]$\mathrm{CYB,SKL}$};
+		\node[cl,right=of R] (A) {Alternatives $A$\\[-1mm]$\mathrm{Sys1,\ldots,Sys4}$};
+		
+		\draw[ar] (E) to[bend left=12] node[above,font=\scriptsize]{Criteria dep.} (T);
+		\draw[ar] (T) to[bend left=12] node[below,font=\scriptsize]{Criteria dep.} (E);
+		\draw[ar] (E) to[bend right=10] node[left,font=\scriptsize]{Dependence} (R);
+		\draw[ar] (R) to[bend right=10] node[right,font=\scriptsize]{Dependence} (E);
+		\draw[ar] (T) to[bend left=10] node[right,font=\scriptsize]{Dependence} (R);
+		\draw[ar] (R) to[bend left=18] node[above,font=\scriptsize]{Dependence} (T);
+		\draw[ar] (E) to[bend left=12] node[above,font=\scriptsize]{Alt. eval.} (A);
+		\draw[ar] (T) to[bend left=12] node[above,font=\scriptsize]{Alt. eval.} (A);
+		\draw[ar] (R) to[bend right=12] node[below,font=\scriptsize]{Alt. eval.} (A);
+		\draw[ar] (A) to[bend left=12] node[below,font=\scriptsize]{Feedback} (T);
+		\draw[ar] (A) to[bend right=12] node[below,font=\scriptsize]{Feedback} (R);
+	\end{tikzpicture}
+\end{center}
+
+This diagram shows the cluster-level structure; in Super Decisions, all element-level directed connections specified in the problem statement are entered individually, ensuring a single strongly connected component.
+
+\subsection{Local Priorities from Pairwise Comparison Matrices}
+
+For each $n\times n$ pairwise comparison matrix $A=[a_{ij}]$, column normalization and row geometric means yield the local priority vector:
+\[
+s_j=\sum_{i=1}^{n}a_{ij},\qquad
+\widehat a_{ij}=\frac{a_{ij}}{s_j},
+\qquad
+g_i=\left(\prod_{j=1}^{n}\widehat a_{ij}\right)^{1/n},
+\qquad
+w_i=\frac{g_i}{\sum_{k=1}^{n}g_k}.
+\]
+Any $1\times1$ block automatically receives a local priority of $1.0$.
+
+\paragraph{Alternatives with Respect to Criteria ($E, T, R \to A$).}
+Ordered as $(\mathrm{Sys1},\mathrm{Sys2},\mathrm{Sys3},\mathrm{Sys4})$:
+
+\begin{center}
+	\small
+	\begin{tabular}{lrrrr}
+		\toprule
+		Parent Criterion & Sys 1 & Sys 2 & Sys 3 & Sys 4\\
+		\midrule
+		CAPEX & 0.483189 & 0.088218 & 0.156876 & 0.271717\\
+		MAINT & 0.265052 & 0.506485 & 0.086054 & 0.142409\\
+		INTEG & 0.483189 & 0.156876 & 0.088218 & 0.271717\\
+		FLEX & 0.296349 & 0.108211 & 0.535562 & 0.059878\\
+		THRU & 0.139646 & 0.519820 & 0.259910 & 0.080624\\
+		REL & 0.156876 & 0.483189 & 0.088218 & 0.271717\\
+		CYB & 0.282647 & 0.151862 & 0.075931 & 0.489559\\
+		SKL & 0.506485 & 0.142409 & 0.086054 & 0.265052\\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\paragraph{Feedback from Alternatives to Technical and Risk Clusters ($A \to T, R$).}
+For $A \to T$, ordered as $(\mathrm{FLEX},\mathrm{THRU},\mathrm{REL})$:
+\[
+w_{T|\mathrm{Sys1}}=
+(0.571429,0.142857,0.285714)^\top,
+\qquad
+w_{T|\mathrm{Sys2}}=
+(0.136500,0.625013,0.238487)^\top,
+\]
+\[
+w_{T|\mathrm{Sys3}}=
+(0.571429,0.285714,0.142857)^\top,
+\qquad
+w_{T|\mathrm{Sys4}}=
+(0.142857,0.285714,0.571429)^\top.
+\]
+For $A \to R$, ordered as $(\mathrm{CYB},\mathrm{SKL})$:
+\[
+w_{R|\mathrm{Sys1}}=(0.666667,0.333333)^\top,\quad
+w_{R|\mathrm{Sys2}}=(0.500000,0.500000)^\top,
+\]
+\[
+w_{R|\mathrm{Sys3}}=(0.750000,0.250000)^\top,\quad
+w_{R|\mathrm{Sys4}}=(0.250000,0.750000)^\top.
+\]
+
+\paragraph{Criteria Interdependencies ($2\times2$ and $1\times1$ Blocks).}
+From the $2\times2$ comparisons:
+\[
+\begin{array}{lll}
+	\text{wrt CAPEX:}&(\mathrm{FLEX},\mathrm{THRU})&
+	(0.333333,0.666667)^\top,\\
+	\text{wrt MAINT:}&(\mathrm{THRU},\mathrm{REL})&
+	(0.250000,0.750000)^\top,\\
+	\text{wrt INTEG:}&(\mathrm{CYB},\mathrm{SKL})&
+	(0.666667,0.333333)^\top,\\
+	\text{wrt FLEX:}&(\mathrm{CAPEX},\mathrm{INTEG})&
+	(0.333333,0.666667)^\top,\\
+	\text{wrt THRU:}&(\mathrm{CAPEX},\mathrm{MAINT})&
+	(0.666667,0.333333)^\top.
+\end{array}
+\]
+Single-child blocks (\texttt{REL} $\to$ \texttt{MAINT}, \texttt{CYB}; \texttt{CYB} $\to$ \texttt{INTEG}, \texttt{REL}; \texttt{SKL} $\to$ \texttt{INTEG}, \texttt{FLEX}) each have local priority $1.0$.
+
+\subsection{Consistency Verification}
+
+Using $CI=\frac{\lambda_{\max}-n}{n-1}$ and $CR=\frac{CI}{RI(n)}$ with $RI(3)=0.58$ and $RI(4)=0.90$ (and $CR=0$ for $2\times2$ matrices):
+
+\begin{center}
+	\small
+	\begin{tabular}{lcc}
+		\toprule
+		Pairwise Comparison Matrix & Order & \(CR\)\\
+		\midrule
+		CAPEX $\to$ A & $4\times4$ & 0.00538 \\
+		MAINT $\to$ A & $4\times4$ & 0.00783 \\
+		INTEG $\to$ A & $4\times4$ & 0.00538 \\
+		FLEX $\to$ A & $4\times4$ & 0.00385 \\
+		THRU $\to$ A & $4\times4$ & 0.00384 \\
+		REL $\to$ A & $4\times4$ & 0.00538 \\
+		CYB $\to$ A & $4\times4$ & 0.00384 \\
+		SKL $\to$ A & $4\times4$ & 0.00783 \\
+		Sys1 $\to$ T & $3\times3$ & 0.00000 \\
+		Sys2 $\to$ T & $3\times3$ & 0.01577 \\
+		Sys3 $\to$ T & $3\times3$ & 0.00000 \\
+		Sys4 $\to$ T & $3\times3$ & 0.00000 \\
+		CAPEX $\to$ T & $2\times2$ & 0.00000 \\
+		MAINT $\to$ T & $2\times2$ & 0.00000 \\
+		INTEG $\to$ R & $2\times2$ & 0.00000 \\
+		FLEX $\to$ E & $2\times2$ & 0.00000 \\
+		THRU $\to$ E & $2\times2$ & 0.00000 \\
+		Sys1 $\to$ R & $2\times2$ & 0.00000 \\
+		Sys2 $\to$ R & $2\times2$ & 0.00000 \\
+		Sys3 $\to$ R & $2\times2$ & 0.00000 \\
+		Sys4 $\to$ R & $2\times2$ & 0.00000 \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+All matrices satisfy $CR < 0.02 < 0.10$.
+
+\subsection{Unweighted Supermatrix}
+
+Placing each local priority vector in the rows of influenced elements under the column of the governing parent element gives the $12\times12$ unweighted supermatrix $W$:
+\[
+W=
+\resizebox{\textwidth}{!}{$
+	\begin{bmatrix}
+		0.000000 & 0.000000 & 0.000000 & 0.333333 & 0.666667 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 \\
+		0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.333333 & 1.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 \\
+		0.000000 & 0.000000 & 0.000000 & 0.666667 & 0.000000 & 0.000000 & 1.000000 & 1.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 \\
+		0.333333 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 1.000000 & 0.571429 & 0.136500 & 0.571429 & 0.142857 \\
+		0.666667 & 0.250000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.142857 & 0.625013 & 0.285714 & 0.285714 \\
+		0.000000 & 0.750000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 1.000000 & 0.000000 & 0.285714 & 0.238487 & 0.142857 & 0.571429 \\
+		0.000000 & 0.000000 & 0.666667 & 0.000000 & 0.000000 & 1.000000 & 0.000000 & 0.000000 & 0.666667 & 0.500000 & 0.750000 & 0.250000 \\
+		0.000000 & 0.000000 & 0.333333 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.333333 & 0.500000 & 0.250000 & 0.750000 \\
+		0.483189 & 0.265052 & 0.483189 & 0.296349 & 0.139646 & 0.156876 & 0.282647 & 0.506485 & 0.000000 & 0.000000 & 0.000000 & 0.000000 \\
+		0.088218 & 0.506485 & 0.156876 & 0.108211 & 0.519820 & 0.483189 & 0.151862 & 0.142409 & 0.000000 & 0.000000 & 0.000000 & 0.000000 \\
+		0.156876 & 0.086054 & 0.088218 & 0.535562 & 0.259910 & 0.088218 & 0.075931 & 0.086054 & 0.000000 & 0.000000 & 0.000000 & 0.000000 \\
+		0.271717 & 0.142409 & 0.271717 & 0.059878 & 0.080624 & 0.271717 & 0.489559 & 0.265052 & 0.000000 & 0.000000 & 0.000000 & 0.000000
+	\end{bmatrix}
+	$}
+\]
+The column sums of $W$ are
+\[
+\mathbf{1}^{\top}W=(2,2,2,2,2,3,3,3,2,2,2,2),
+\]
+reflecting the number of active target blocks per column before cluster weighting. There are no zero columns because every element has at least one outgoing edge.
+
+\subsection{Cluster Weighting and Weighted Supermatrix}
+
+With cluster matrix
+\[
+C=
+\begin{bmatrix}
+	0&0.30&0.25&0\\
+	0.30&0&0.20&0.85\\
+	0.15&0.15&0&0.15\\
+	0.55&0.55&0.55&0
+\end{bmatrix}
+\]
+and active-cluster re-normalization
+\[
+\widetilde c_{kj} =
+\frac{c_{kj}}{\sum_{\ell\in S_j}c_{\ell j}}
+\]
+for active target clusters $S_j$ of parent $j$:
+
+\begin{center}
+	\small
+	\begin{tabular}{lll}
+		\toprule
+		Parents & Active Target Clusters & Re-normalized Weights\\
+		\midrule
+		CAPEX, MAINT & \(T,A\) & \(T=0.30/0.85=6/17,\ A=11/17\)\\
+		INTEG & \(R,A\) & \(R=0.15/0.70=3/14,\ A=11/14\)\\
+		FLEX, THRU & \(E,A\) & \(E=6/17,\ A=11/17\)\\
+		REL & \(E,R,A\) & \(E=0.30,\ R=0.15,\ A=0.55\)\\
+		CYB, SKL & \(E,T,A\) & \(E=0.25,\ T=0.20,\ A=0.55\)\\
+		Sys 1--Sys 4 & \(T,R\) & \(T=0.85,\ R=0.15\)\\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+Applying $\overline W_{kj}=\widetilde c_{kj}W_{kj}$ yields the $12\times12$ weighted supermatrix:
+\[
+\overline W=
+\resizebox{\textwidth}{!}{$
+	\begin{bmatrix}
+		0.000000 & 0.000000 & 0.000000 & 0.117647 & 0.235294 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 \\
+		0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.117647 & 0.300000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 \\
+		0.000000 & 0.000000 & 0.000000 & 0.235294 & 0.000000 & 0.000000 & 0.250000 & 0.250000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 \\
+		0.117647 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.200000 & 0.485714 & 0.116025 & 0.485714 & 0.121429 \\
+		0.235294 & 0.088235 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.121429 & 0.531261 & 0.242857 & 0.242857 \\
+		0.000000 & 0.264706 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.200000 & 0.000000 & 0.242857 & 0.202714 & 0.121429 & 0.485714 \\
+		0.000000 & 0.000000 & 0.142857 & 0.000000 & 0.000000 & 0.150000 & 0.000000 & 0.000000 & 0.100000 & 0.075000 & 0.112500 & 0.037500 \\
+		0.000000 & 0.000000 & 0.071429 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.050000 & 0.075000 & 0.037500 & 0.112500 \\
+		0.312652 & 0.171505 & 0.379649 & 0.191755 & 0.090359 & 0.086282 & 0.155456 & 0.278567 & 0.000000 & 0.000000 & 0.000000 & 0.000000 \\
+		0.057082 & 0.327726 & 0.123260 & 0.070019 & 0.336354 & 0.265754 & 0.083524 & 0.078325 & 0.000000 & 0.000000 & 0.000000 & 0.000000 \\
+		0.101508 & 0.055682 & 0.069314 & 0.346540 & 0.168177 & 0.048520 & 0.041762 & 0.047330 & 0.000000 & 0.000000 & 0.000000 & 0.000000 \\
+		0.175817 & 0.092147 & 0.213492 & 0.038744 & 0.052169 & 0.149444 & 0.269258 & 0.145779 & 0.000000 & 0.000000 & 0.000000 & 0.000000
+	\end{bmatrix}
+	$}
+\]
+Every column sums to $1.000$:
+\[
+\boxed{\mathbf{1}^{\top}\overline W=
+	(1,1,1,1,1,1,1,1,1,1,1,1).}
+\]
+No zero columns exist because every node has at least one active outgoing connection and normalized local weights summing to $1$.
+
+\subsection{Irreducibility, Aperiodicity, and Limit Supermatrix}
+
+All nodes form a single strongly connected component, so $\overline W$ is irreducible. Cycles of lengths $2$ (e.g., $E\rightarrow T\rightarrow E$) and $3$ (e.g., $E\rightarrow A\rightarrow T\rightarrow E$) give $\gcd(2,3)=1$, so $\overline W$ is aperiodic (primitive). Thus $\lim_{k\to\infty}\overline W^{\,k}=W_\infty$ exists directly without Ces\`aro averaging.
+
+Solving $\overline W v=v$ with $\mathbf{1}^{\top}v=1$ gives the stationary vector:
+\[
+v=
+\begin{bmatrix}
+	0.045588\\
+	0.051647\\
+	0.051847\\
+	0.127869\\
+	0.129816\\
+	0.121247\\
+	0.057635\\
+	0.029404\\
+	0.106656\\
+	0.117875\\
+	0.086922\\
+	0.073495
+\end{bmatrix},
+\qquad
+\boxed{W_\infty=v\mathbf{1}^{\top}}
+\]
+(where all $12$ columns of the $12\times12$ limit supermatrix $W_\infty$ equal $v$).
+
+\subsection{Final Ranking Table and Synthesis}
+
+Normalizing the raw limit priorities across the four alternatives
+\[
+\left(\sum_{j=1}^{4}v_{\mathrm{Sys}j}=0.384948\right):
+\]
+
+\begin{center}
+	\begin{tabular}{lrrc}
+		\toprule
+		Alternative & Raw Limit Priority & Normalized Priority & Rank\\
+		\midrule
+		Sys 1 -- Collaborative Robot Cells (Cobots) & 0.106656 & 0.277066 & 2\\
+		Sys 2 -- Fully Automated AGV + AS/RS Line & 0.117875 & 0.306210 & 1\\
+		Sys 3 -- Modular Digital-Twin Hybrid System & 0.086922 & 0.225803 & 3\\
+		Sys 4 -- Conventional CNC + Semi-Auto Line & 0.073495 & 0.190921 & 4\\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\[
+\boxed{\mathrm{Sys2}\succ\mathrm{Sys1}\succ
+	\mathrm{Sys3}\succ\mathrm{Sys4}}
+\]
+
+The fully automated AGV + AS/RS line (\texttt{Sys 2}) ranks first with a normalized priority of $0.306210$, driven by its strong performance on maintenance/operating cost (\texttt{MAINT}) and throughput/cycle speed (\texttt{THRU}) as well as its feedback into technical and risk criteria. Feedback from alternatives to clusters $T$ and $R$ couples candidate capabilities with criteria weights rather than treating criteria as fixed exogenous weights. Consequently, the final ranking reflects the equilibrium between criteria-driven evaluation and network feedback dynamics.
+
+The values in this section are based on the stated row-geometric-mean approximation. The Question~4 engine instead extracts principal right eigenvectors for the pairwise comparison matrices. Consequently, its recomputed global priorities differ slightly in their final decimal places (for example, the normalized alternative priorities are $0.277014$, $0.306115$, $0.225796$, and $0.191075$), while preserving the same ranking:
+\[
+\mathrm{Sys2}\succ\mathrm{Sys1}\succ
+\mathrm{Sys3}\succ\mathrm{Sys4}.
+\]
+The Question~4 values are therefore used as the base-model values in Question~5.
+
+\subsection{Super Decisions Deliverable Checklist}
+
+To complete the software deliverables in Super Decisions, capture and include:
+\begin{enumerate}
+	\item Network diagram showing all four clusters ($E,T,R,A$) and all element-level connections.
+	\item At least four pairwise comparison windows (one per cluster type, including an Alternative-to-Criteria feedback window) with $CR < 0.10$ visible.
+	\item Cluster weight matrix $C$ in order $E, T, R, A$.
+	\item Exported Unweighted, Weighted, and Limit supermatrices in order $E \to T \to R \to A$ ($12\times12$).
+\end{enumerate}
+
+\vspace{1.2em}
+\hrule
+\vspace{1.0em}
+
+\vspace{1.2em}
+\hrule
+\vspace{1.0em}
+	
+	% =========================================================
+	% QUESTION 4 -- From-Scratch Python ANP Engine
+	% =========================================================
+	\section{\texorpdfstring{\textcolor{DarkRed}{Question 4 -- From-Scratch Python ANP Engine}}{Question 4 -- From-Scratch Python ANP Engine}}
+	
+	To automate the Analytic Network Process without relying on third-party MCDM, linear-algebra-solver, or data-frame packages, a standalone solver (\texttt{anp\_engine.py}) was implemented using strictly \texttt{numpy}, \texttt{openpyxl} (solely for workbook ingestion), and Python standard-library modules (\texttt{math}, \texttt{fractions}).
+	
+	% ---------------------------------------------------------
+	\subsection{\texorpdfstring{\textcolor{DarkBlue}{Part 1: Standardized Excel Input Schema}}{Part 1: Standardized Excel Input Schema}}
+	% ---------------------------------------------------------
+	
+	Two standardized input workbooks were constructed: \texttt{q2\_cyclic.xlsx} (encoding the $6$-node, $2$-cluster bipartite feedback network from Question~2, Part~A) and \texttt{q3\_manufacturing.xlsx} (encoding the $12$-node, $4$-cluster smart manufacturing network from Question~3). Each workbook adheres to a uniform three-sheet architecture:
+	
+	\begin{enumerate}
+		\item \blue{Nodes:} Lists all $N$ network elements ordered consistently by cluster with columns \texttt{Index} ($1,\dots,N$), \texttt{NodeName}, and \texttt{ClusterName}. In \texttt{q3\_manufacturing.xlsx}, the $12$ nodes partition into $E=\{\mathrm{CAPEX},\mathrm{MAINT},\mathrm{INTEG}\}$, $T=\{\mathrm{FLEX},\mathrm{THRU},\mathrm{REL}\}$, $R=\{\mathrm{CYB},\mathrm{SKL}\}$, and $A=\{\mathrm{Sys\,1},\mathrm{Sys\,2},\mathrm{Sys\,3},\mathrm{Sys\,4}\}$.
+		\item \blue{ClusterMatrix:} Stores the $m \times m$ cluster weight matrix $C$, where row $I$ denotes the target (influenced) cluster and column $J$ denotes the parent (governing) cluster.
+		\item \blue{PCMs:} Stores a vertical sequence of raw pairwise comparison blocks. Each block opens with a metadata row specifying \texttt{Parent}, \texttt{TargetCluster}, and \texttt{Size} ($k$), followed by a header row of the $k$ child node names and a $k \times k$ matrix supporting both floating-point numbers and exact rational strings (e.g., \texttt{"1/3"}) parsed via \texttt{fractions.Fraction}.
+	\end{enumerate}
+	
+	% ---------------------------------------------------------
+	\subsection{\texorpdfstring{\textcolor{DarkBlue}{Part 2: Algorithmic Architecture of \texttt{anp\_engine.py}}}{Part 2: Algorithmic Architecture of anp\_engine.py}}
+	% ---------------------------------------------------------
+	
+	The engine processes any workbook conforming to the schema above through a four-stage numerical pipeline:
+	
+	\begin{enumerate}
+		\item \blue{Local Eigenvector \& Consistency Engine:}
+		For each $k \times k$ pairwise comparison matrix $M$:
+		\begin{itemize}
+			\item When $k = 1$, the engine assigns local priority vector $w = [1.0]^{\top}$ with $\lambda_{\max} = 1.0$, $CI = 0.0$, and $CR = 0.0$.
+			\item When $k \ge 2$, the engine invokes \texttt{np.linalg.eig(M)} and selects the real positive eigenpair $(\lambda_{\max}, \bm{v})$ maximizing $\operatorname{Re}(\lambda)$ (with negligible imaginary part), normalizing $\bm{w} = \bm{v} / \sum_{i=1}^{k} v_i$ so that $\bm{w} > \zeros$ and $\bm{1}^{\top}\bm{w} = 1$.
+			\item For $k = 2$, any reciprocal matrix is inherently consistent ($CI = 0.0$, $CR = 0.0$). For $k \ge 3$, consistency is evaluated via
+			\[
+			CI = \frac{\lambda_{\max} - k}{k - 1}, \qquad CR = \frac{CI}{RI_k},
+			\]
+			using Saaty's Random Index table $RI_{3..10} = [0.58, 0.90, 1.12, 1.24, 1.32, 1.41, 1.45, 1.49]$, automatically flagging any matrix with $CR \ge 0.10$.
+		\end{itemize}
+		
+		\item \blue{Unweighted Supermatrix Assembly ($U$):}
+		An $N \times N$ zero matrix $U$ is initialized, and each local priority vector $\bm{w}$ is inserted into the rows corresponding to its $k$ target child nodes under the column index of its governing parent node.
+		
+		\item \blue{Block-Column Normalization \& Active-Cluster Scaling ($W$):}
+		For every column $j$ belonging to parent cluster $J$:
+		\begin{itemize}
+			\item Each non-zero target block $U_{IJ}[:, j]$ is normalized so that its entries sum to $1$.
+			\item The active target clusters $\mathcal{S}_j = \{I : U_{IJ}[:, j] \neq \zeros\}$ are identified, their column weights $\{C_{IJ} : I \in \mathcal{S}_j\}$ are re-normalized via
+			\[
+			\widetilde{c}_{IJ}^{(j)} = \frac{C_{IJ}}{\sum_{L \in \mathcal{S}_j} C_{LJ}},
+			\]
+			and each active block is scaled as $W_{IJ}[:, j] = \widetilde{c}_{IJ}^{(j)}\, U_{IJ}[:, j]$.
+			\item Column-stochasticity is verified across all non-zero columns via $\max_j \left|\sum_{i=1}^{N} W_{ij} - 1\right| < 10^{-10}$.
+		\end{itemize}
+		
+		\item \blue{Convergence with Transient-Aware Cyclicity Detection:}
+		Starting from $W^{(1)} = W$, the engine iteratively computes $W^{(k)} = W^{(k-1)}W$ up to $k_{\max} = 1000$:
+		\begin{itemize}
+			\item \warningterm{Aperiodic check ($k \ge 2$):} If $\max_{i,j} \left|W^{(k)}_{ij} - W^{(k-1)}_{ij}\right| < 10^{-9}$, iteration terminates and reports $\overline{W} = W^{(k)}$ with period $p = 1$.
+			\item \warningterm{Transient-aware periodic check ($k \ge 300$):} If aperiodic convergence has not occurred by $k = 300$ (allowing transient eigenvalues $|\lambda| < 1$ to decay below machine tolerance), candidate periods $p \in \{2,\dots,12\}$ are tested sequentially at each step until the smallest $p$ satisfies $\max_{i,j} \left|W^{(k)}_{ij} - W^{(k-p)}_{ij}\right| < 10^{-9}$. The steady-state limit is then computed via the Ces\`aro average over one full cycle:
+			\[
+			\overline{W} \approx \frac{1}{p} \sum_{r=0}^{p-1} W^{(k-r)}.
+			\]
+		\end{itemize}
+	\end{enumerate}
+	
+	% ---------------------------------------------------------
+	\subsection{\texorpdfstring{\textcolor{DarkBlue}{Part 3: Validation Runs and Cross-Verification}}{Part 3: Validation Runs and Cross-Verification}}
+	% ---------------------------------------------------------
+	
+	\subsubsection{\texorpdfstring{Validation Run 1: \texttt{q2\_cyclic.xlsx} (Bipartite Feedback Network)}{Validation Run 1: q2\_cyclic.xlsx (Bipartite Feedback Network)}}
+	
+	Executing \texttt{anp\_engine.py} on \texttt{q2\_cyclic.xlsx} verifies the engine's transient-aware cyclicity detector on a periodic network:
+	\begin{itemize}
+		\item \blue{Consistency \& Stochasticity:} All six $3 \times 3$ matrices pass consistency ($CR = 0.046225 < 0.10$ for $M_{A|C_2}$, and $CR = 0.000000$ for the remaining five consistent matrices), and the weighted supermatrix satisfies $\max_j |\sum_i W_{ij} - 1| < 10^{-15}$.
+		\item \blue{Period Detection:} Because $W$ is bipartite ($W_{CC} = \zeros$, $W_{AA} = \zeros$), direct power iteration oscillates between even and odd steps past $k = 300$. At $k = 300$, the periodic check immediately detects $p = 2$ ($\max_{i,j}|W^{(300)}_{ij} - W^{(298)}_{ij}| < 10^{-9}$) and computes $\overline{W} = \frac{1}{2}(W^{(300)} + W^{(299)})$.
+		\item \blue{Exact Agreement with Analytical Solution:} Both the normalized alternative priorities $\pi_A = (0.365291, 0.434301, 0.200408)^{\top}$ ($A_2 \succ A_1 \succ A_3$) and global criteria priorities $\pi_C = (0.390083, 0.328986, 0.280931)^{\top}$ match the closed-form eigenvector results in Question~2, Part~A to at least $9$ decimal places.
+	\end{itemize}
+	
+	\subsubsection{\texorpdfstring{Validation Run 2: \texttt{q3\_manufacturing.xlsx} (Smart Manufacturing Network)}{Validation Run 2: q3\_manufacturing.xlsx (Smart Manufacturing Network)}}
+	
+	Executing \texttt{anp\_engine.py} on \texttt{q3\_manufacturing.xlsx} processes all $27$ pairwise comparison blocks ($8$ of size $4 \times 4$, $4$ of size $3 \times 3$, $9$ of size $2 \times 2$, and $6$ of size $1 \times 1$):
+	
+	\begin{itemize}
+		\item \blue{Principal Eigenvector Consistency Verification:} Every matrix is well within Saaty's $0.10$ threshold, with a maximum Consistency Ratio across the entire workbook of
+		\[
+		\max \mathrm{CR} = 0.015771 \quad (\text{parent } \mathrm{Sys\,2} \to T,\ \lambda_{\max} = 3.018295).
+		\]
+		For the $4 \times 4$ blocks ($RI_4 = 0.90$), the exact principal right eigenvector values are:
+		\begin{center}
+			\small
+			\begin{tabular}{lcccccr}
+				\toprule
+				\textbf{\textcolor{DarkBlue}{Parent $\to$ Target}} & \textbf{\textcolor{DarkBlue}{Sys 1}} & \textbf{\textcolor{DarkBlue}{Sys 2}} & \textbf{\textcolor{DarkBlue}{Sys 3}} & \textbf{\textcolor{DarkBlue}{Sys 4}} & \textbf{\textcolor{DarkBlue}{$\lambda_{\max}$}} & \textbf{\textcolor{DarkBlue}{$\mathrm{CR}$}} \\
+				\midrule
+				$\mathrm{CAPEX} \to A$ & 0.482886 & 0.088150 & 0.156990 & 0.271974 & 4.014521 & 0.005378 \\
+				$\mathrm{MAINT} \to A$ & 0.264118 & 0.506768 & 0.086322 & 0.142792 & 4.021130 & 0.007826 \\
+				$\mathrm{INTEG} \to A$ & 0.482886 & 0.156990 & 0.088150 & 0.271974 & 4.014521 & 0.005378 \\
+				$\mathrm{FLEX} \to A$  & 0.296256 & 0.108183 & 0.535668 & 0.059893 & 4.010389 & 0.003848 \\
+				$\mathrm{THRU} \to A$  & 0.139950 & 0.519520 & 0.259760 & 0.080770 & 4.010363 & 0.003838 \\
+				$\mathrm{REL} \to A$   & 0.156990 & 0.482886 & 0.088150 & 0.271974 & 4.014521 & 0.005378 \\
+				$\mathrm{CYB} \to A$   & 0.282750 & 0.151555 & 0.075778 & 0.489918 & 4.010363 & 0.003838 \\
+				$\mathrm{SKL} \to A$   & 0.506768 & 0.142792 & 0.086322 & 0.264118 & 4.021130 & 0.007826 \\
+				\bottomrule
+			\end{tabular}
+		\end{center}
+		\item \blue{Stochasticity \& Aperiodic Convergence:} Active-cluster scaling produces a strictly column-stochastic weighted supermatrix $W$ with maximum column-sum deviation $\max_j |\sum_i W_{ij} - 1| = 2.22 \times 10^{-16}$. The engine detects aperiodic convergence ($p = 1$) in $k_{\mathrm{used}} = 34$ iterations under tolerance $10^{-9}$.
+		\item \blue{Global Criteria and Normalized Alternative Priorities:} Note that because \texttt{anp\_engine.py} extracts the exact principal right eigenvector via \texttt{np.linalg.eig} (rather than the row geometric mean approximation used in Question~3 for slightly inconsistent $4 \times 4$ matrices), minor differences appear in the fourth decimal place while preserving identical rankings across every cluster:
+	\end{itemize}
+	
+	\begin{center}
+		\small
+		\begin{tabular}{llcc|llcc}
+			\toprule
+			\textbf{\textcolor{DarkBlue}{Cluster}} & \textbf{\textcolor{DarkBlue}{Criterion}} & \textbf{\textcolor{DarkBlue}{Global $g_i$}} & \textbf{\textcolor{DarkBlue}{Cluster Norm.}} & \textbf{\textcolor{DarkBlue}{Cluster}} & \textbf{\textcolor{DarkBlue}{Element}} & \textbf{\textcolor{DarkBlue}{Global $g_i$}} & \textbf{\textcolor{DarkBlue}{Cluster Norm.}} \\
+			\midrule
+			$E$ & $\mathrm{CAPEX}$ & 0.045585 & 0.305774 & $R$ & $\mathrm{CYB}$ & 0.057634 & 0.662148 \\
+			$E$ & $\mathrm{MAINT}$ & 0.051651 & 0.346461 & $R$ & $\mathrm{SKL}$ & 0.029407 & 0.337852 \\
+			$E$ & $\mathrm{INTEG}$ & 0.051845 & 0.347765 & $A$ & $\mathrm{Sys\,1}$ & 0.106636 & 0.277014 \\
+			$T$ & $\mathrm{FLEX}$  & 0.127860 & 0.337424 & $A$ & $\mathrm{Sys\,2}$ & 0.117838 & 0.306115 \\
+			$T$ & $\mathrm{THRU}$  & 0.129807 & 0.342560 & $A$ & $\mathrm{Sys\,3}$ & 0.086919 & 0.225796 \\
+			$T$ & $\mathrm{REL}$   & 0.121264 & 0.320017 & $A$ & $\mathrm{Sys\,4}$ & 0.073554 & 0.191075 \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	The resulting alternative ranking is $\mathrm{Sys\,2}\ (0.306115) \succ \mathrm{Sys\,1}\ (0.277014) \succ \mathrm{Sys\,3}\ (0.225796) \succ \mathrm{Sys\,4}\ (0.191075)$, confirming full agreement with Question~3.
+	
+	\vspace{1.2em}
+	\hrule
+	\vspace{1.0em}
+	
+% =========================================================
+% QUESTION 5 -- Parametric Sensitivity & Structural Robustness
+% =========================================================
+\section{\texorpdfstring{\textcolor{DarkRed}{Question 5 -- Parametric Sensitivity, Rank-Reversal Thresholds, and Structural Robustness}}{Question 5 -- Parametric Sensitivity, Rank-Reversal Thresholds, and Structural Robustness}}
+
+Using the verified ANP engine from Question~4 on \texttt{q3\_manufacturing.xlsx}, we stress-test the smart manufacturing platform selection model against shifts in Risk \& Workforce importance and structural ablations of network feedback.
+
+% ---------------------------------------------------------
+\subsection{\texorpdfstring{\textcolor{DarkBlue}{Part A: Parametric Risk-Weight Sweep \& Rank-Reversal Thresholds}}{Part A: Parametric Risk-Weight Sweep \& Rank-Reversal Thresholds}}
+% ---------------------------------------------------------
+
+\subsubsection{\texorpdfstring{Parameterization of the Cluster Matrix $C(\alpha)$}{Parameterization of the Cluster Matrix C(alpha)}}
+
+Let $\alpha \in [0.10, 0.75]$ denote the uniform weight assigned to the Risk \& Workforce ($R$) cluster across every column $J \in \{E, T, A\}$ that targets $R$, while keeping column $R$ ($C_{\cdot R} = [0.25, 0.20, 0.00, 0.55]^{\top}$) invariant. Because $C_{RE}^{\mathrm{base}} = C_{RT}^{\mathrm{base}} = C_{RA}^{\mathrm{base}} = 0.15$, setting $\alpha = 0.15$ recovers the Base model exactly. For any $\alpha$, the remaining non-zero entries in columns $E, T, A$ are scaled proportionally to preserve column-stochasticity:
+\[
+C_{RJ}^{\mathrm{new}} = \alpha, \qquad
+C_{IJ}^{\mathrm{new}} = C_{IJ}^{\mathrm{base}} \cdot \frac{1 - \alpha}{1 - 0.15}
+\qquad (I \neq R,\ J \in \{E, T, A\}).
+\]
+
+Specifically:
+\begin{itemize}
+	\item In column $E$, $C_{TE}^{\mathrm{new}} = 0.30\frac{1-\alpha}{0.85}$ and $C_{AE}^{\mathrm{new}} = 0.55\frac{1-\alpha}{0.85}$. Because $\mathrm{CAPEX}$ and $\mathrm{MAINT}$ have no edges into $R$, their active target set $\{T, A\}$ retains the exact ratio $0.30 : 0.55 = 6/17 : 11/17$ for all $\alpha$; hence $\alpha$ acts on criteria exclusively through $\mathrm{INTEG}$ (active set $\{R, A\}$), $\mathrm{REL}$ (active set $\{E, R, A\}$), and the four alternative feedback columns $\mathrm{Sys\,1}\text{--}\mathrm{Sys\,4}$ (active set $\{T, R\}$).
+	\item In column $T$, $C_{ET}^{\mathrm{new}} = 0.30\frac{1-\alpha}{0.85}$ and $C_{AT}^{\mathrm{new}} = 0.55\frac{1-\alpha}{0.85}$.
+	\item In column $A$, $C_{TA}^{\mathrm{new}} = 1 - \alpha$ and $C_{RA}^{\mathrm{new}} = \alpha$. Thus, the alternative feedback columns allocate $1-\alpha$ to the Technical cluster and $\alpha$ to the Risk \& Workforce cluster.
+\end{itemize}
+
+\subsubsection{\texorpdfstring{(1) Parametric Sweep Results Across $\alpha \in \{0.15, 0.30, 0.45, 0.60, 0.75\}$}{(1) Parametric Sweep Results Across alpha in {0.15, 0.30, 0.45, 0.60, 0.75}}}
+
+For every tested $\alpha$, the weighted supermatrix $W(\alpha)$ remains irreducible and aperiodic ($p = 1$, converging in $k = 34, 35, 42, 56,$ and $82$ iterations, respectively). The resulting normalized alternative priorities and ranks are summarized below:
+
+\begin{center}
+	\small
+	\begin{tabular}{lccccc}
+		\toprule
+		\textbf{\textcolor{DarkBlue}{Alternative}} &
+		\textbf{\textcolor{DarkBlue}{$\alpha = 0.15$ (Base)}} &
+		\textbf{\textcolor{DarkBlue}{$\alpha = 0.30$}} &
+		\textbf{\textcolor{DarkBlue}{$\alpha = 0.45$}} &
+		\textbf{\textcolor{DarkBlue}{$\alpha = 0.60$}} &
+		\textbf{\textcolor{DarkBlue}{$\alpha = 0.75$}} \\
+		\midrule
+		\textbf{Sys 1 (Cobots)}        & 0.277014 \ (\textbf{\#2}) & 0.296742 \ (\textbf{\#1}) & 0.314754 \ (\textbf{\#1}) & 0.331010 \ (\textbf{\#1}) & 0.345475 \ (\textbf{\#1}) \\
+		\textbf{Sys 2 (AGV + AS/RS)}   & 0.306115 \ (\textbf{\#1}) & 0.273112 \ (\textbf{\#2}) & 0.241501 \ (\textbf{\#3}) & 0.211728 \ (\textbf{\#3}) & 0.184277 \ (\textbf{\#3}) \\
+		\textbf{Sys 3 (Digital-Twin)}  & 0.225796 \ (\textbf{\#3}) & 0.204664 \ (\textbf{\#4}) & 0.184625 \ (\textbf{\#4}) & 0.165660 \ (\textbf{\#4}) & 0.147733 \ (\textbf{\#4}) \\
+		\textbf{Sys 4 (CNC Semi-Auto)} & 0.191075 \ (\textbf{\#4}) & 0.225482 \ (\textbf{\#3}) & 0.259119 \ (\textbf{\#2}) & 0.291602 \ (\textbf{\#2}) & 0.322516 \ (\textbf{\#2}) \\
+		\midrule
+		\textbf{Convergence $k$}       & 34 & 35 & 42 & 56 & 82 \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\subsubsection{\texorpdfstring{(2) Exact Rank-Reversal Thresholds and Structural Drivers}{(2) Exact Rank-Reversal Thresholds and Structural Drivers}}
+
+Applying fine grid search followed by bisection over $\alpha \in [0.10, 0.75]$ identifies \textbf{three} rank-reversal thresholds in total---one Rank-1 (winner) crossover and two secondary crossovers:
+
+\begin{center}
+	\small
+	\begin{tabular}{cccll}
+		\toprule
+		\textbf{\textcolor{DarkBlue}{Threshold}} & \textbf{\textcolor{DarkBlue}{Exact $\alpha$}} & \textbf{\textcolor{DarkBlue}{Swapping Pair}} & \textbf{\textcolor{DarkBlue}{Ranking Before ($\alpha - \epsilon$)}} & \textbf{\textcolor{DarkBlue}{Ranking After ($\alpha + \epsilon$)}} \\
+		\midrule
+		\blue{$\alpha^* = 0.232$ (Rank 1)} & $0.231763$ & $(\mathrm{Sys\,1},\ \mathrm{Sys\,2})$ & $\mathrm{Sys\,2} \succ \mathrm{Sys\,1} \succ \mathrm{Sys\,3} \succ \mathrm{Sys\,4}$ & $\mathrm{Sys\,1} \succ \mathrm{Sys\,2} \succ \mathrm{Sys\,3} \succ \mathrm{Sys\,4}$ \\
+		$\alpha_2 = 0.243$ (Rank 3/4)      & $0.243235$ & $(\mathrm{Sys\,3},\ \mathrm{Sys\,4})$ & $\mathrm{Sys\,1} \succ \mathrm{Sys\,2} \succ \mathrm{Sys\,3} \succ \mathrm{Sys\,4}$ & $\mathrm{Sys\,1} \succ \mathrm{Sys\,2} \succ \mathrm{Sys\,4} \succ \mathrm{Sys\,3}$ \\
+		$\alpha_3 = 0.409$ (Rank 2/3)      & $0.408898$ & $(\mathrm{Sys\,2},\ \mathrm{Sys\,4})$ & $\mathrm{Sys\,1} \succ \mathrm{Sys\,2} \succ \mathrm{Sys\,4} \succ \mathrm{Sys\,3}$ & $\mathrm{Sys\,1} \succ \mathrm{Sys\,4} \succ \mathrm{Sys\,2} \succ \mathrm{Sys\,3}$ \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\paragraph{\texorpdfstring{Criteria and Pairwise Judgments Driving the Rank-1 Crossover ($\alpha^* = 0.232$)}{Criteria and Pairwise Judgments Driving the Rank-1 Crossover (alpha* = 0.232)}}
+
+\begin{itemize}
+	\item \warningterm{Erosion of Technical ($T$) dominance:} In the Base model ($\alpha = 0.15$), $\mathrm{Sys\,2}$ wins primarily because Technical factors carry $37.89\%$ of total global weight ($g_T = 0.378931$) and $\mathrm{Sys\,2}$ dominates both $\mathrm{THRU}$ ($w_{\mathrm{Sys\,2}|\mathrm{THRU}} = 0.519520$) and $\mathrm{REL}$ ($w_{\mathrm{Sys\,2}|\mathrm{REL}} = 0.482886$). As $\alpha$ rises from $0.15$ to $0.75$, the alternative-to-technical feedback weight $C_{TA} = 1 - \alpha$ shrinks from $0.85$ to $0.25$, driving total Technical priority down from $0.378931$ to $0.164433$ while Risk \& Workforce ($R$) surges from $0.087041$ to $0.386151$.
+	\item \warningterm{Superior Risk \& Workforce profile of $\mathrm{Sys\,1}$:} Under Risk \& Workforce criteria, $\mathrm{Sys\,1}$ (Cobots) substantially outperforms $\mathrm{Sys\,2}$ (AGV + AS/RS) on both $\mathrm{CYB}$ ($0.282750$ vs.\ $0.151555$) and especially $\mathrm{SKL}$ ($0.506768$ vs.\ $0.142792$, where $a_{\mathrm{Sys\,1},\mathrm{Sys\,2}} = 4$). Simultaneously, $\mathrm{Sys\,1}$ is the top-ranked system on $\mathrm{INTEG}$ ($0.482886$) and $\mathrm{CAPEX}$ ($0.482886$), and $\mathrm{INTEG}$ itself is amplified by incoming edges from both $\mathrm{CYB}$ and $\mathrm{SKL}$ ($g_{\mathrm{INTEG}}$ more than doubles from $0.051845$ at $\alpha=0.15$ to $0.110300$ at $\alpha=0.75$). Consequently, even a modest $+0.082$ increase in Risk weight above $\alpha_{\mathrm{Base}} = 0.15$ suffices for $\mathrm{Sys\,1}$ to overtake $\mathrm{Sys\,2}$ at $\alpha^* = 0.232$.
+\end{itemize}
+
+% ---------------------------------------------------------
+\subsection{\texorpdfstring{\textcolor{DarkBlue}{Part B: Structural Sensitivity --- Removing Feedback \& Interdependencies}}{Part B: Structural Sensitivity --- Removing Feedback \& Interdependencies}}
+% ---------------------------------------------------------
+
+To isolate how Alternative-to-Criteria feedback ($A \to T, R$) and criteria interdependencies ($E \leftrightarrow T \leftrightarrow R$) shape the decision, we evaluate two reduced formulations:
+
+\begin{enumerate}
+	\item \blue{Model F0 (No Alternative Feedback, Absorbing Alternatives):}
+	Zeroing the $A \to T$ and $A \to R$ blocks in the weighted supermatrix $\overline W$ and replacing the $(A,A)$ block with $I_4$ makes the four alternatives absorbing states. The criteria columns 1--8 of $\overline W$ remain unchanged and column-stochastic. Iterating $\overline W_{F0}^{\,k}$ to convergence ($k_{F0} = 22$ steps) yields the absorption matrix $\overline W_{F0}$ whose $(A,C)$ block gives the probability of absorption into each alternative starting from each criterion. Weighting $[\overline W_{F0}]_{A,C}$ by the stationary distribution $\pi_C^{\mathrm{crit}}$ of the normalized $8 \times 8$ criteria-only submatrix $\widehat W_{CC}$:
+	\[
+	\pi_C^{\mathrm{crit}} =
+	\begin{bmatrix}
+		0.081707 & 0.169624 & 0.162881 & 0.051366 &
+		0.096877 & 0.205997 & 0.177253 & 0.054294
+	\end{bmatrix}^{\top}
+	\]
+	produces the feed-forward network priorities
+	\[
+	p_A^{F0} = [\overline W_{F0}]_{A,C}\,\pi_C^{\mathrm{crit}}.
+	\]
+	
+	\item \blue{Model H (Strict AHP Hierarchy Reduction):}
+	Removing both alternative feedback and all criteria interdependencies ($W_{CC} = \zeros$) with Goal-level cluster weights $w^{\mathrm{Goal}} = (w_E, w_T, w_R) = (0.40, 0.40, 0.20)$ and equal within-cluster splits gives the hierarchical criteria vector
+	\[
+	w_C^{H} =
+	\begin{bmatrix}
+		\frac{0.40}{3} & \frac{0.40}{3} & \frac{0.40}{3} &
+		\frac{0.40}{3} & \frac{0.40}{3} & \frac{0.40}{3} &
+		\frac{0.20}{2} & \frac{0.20}{2}
+	\end{bmatrix}^{\top}
+	\]
+	and strict AHP priorities
+	\[
+	p_A^{H} = W_{AC}\,w_C^{H}.
+	\]
+\end{enumerate}
+
+\subsubsection{\texorpdfstring{Comparison Across Structural Formulations}{Comparison Across Structural Formulations}}
+
+\begin{center}
+	\small
+	\begin{tabular}{lcccc}
+		\toprule
+		\textbf{\textcolor{DarkBlue}{Alternative}} &
+		\textbf{\textcolor{DarkBlue}{Full ANP ($p^{\mathrm{Full}}$)}} &
+		\textbf{\textcolor{DarkBlue}{Model F0 ($p^{F0}$)}} &
+		\textbf{\textcolor{DarkBlue}{Model H ($p^{H}$)}} &
+		\textbf{\textcolor{DarkBlue}{Feedback Shift $\delta_i = p_i^{\mathrm{Full}} - p_i^{F0}$}} \\
+		\midrule
+		\textbf{Sys 1 (Cobots)}        & 0.277014 \ (\textbf{\#2}) & 0.310147 \ (\textbf{\#1}) & 0.327870 \ (\textbf{\#1}) & $-0.033132$ \\
+		\textbf{Sys 2 (AGV + AS/RS)}   & 0.306115 \ (\textbf{\#1}) & 0.308443 \ (\textbf{\#2}) & 0.274053 \ (\textbf{\#2}) & $-0.002329$ \\
+		\textbf{Sys 3 (Digital-Twin)}  & 0.225796 \ (\textbf{\#3}) & 0.131936 \ (\textbf{\#4}) & 0.180405 \ (\textbf{\#4}) & $+0.093859$ \\
+		\textbf{Sys 4 (CNC Semi-Auto)} & 0.191075 \ (\textbf{\#4}) & 0.249473 \ (\textbf{\#3}) & 0.217673 \ (\textbf{\#3}) & $-0.058398$ \\
+		\midrule
+		\textbf{Ranking Order} &
+		$\mathrm{Sys\,2}\succ\mathrm{Sys\,1}\succ\mathrm{Sys\,3}\succ\mathrm{Sys\,4}$ &
+		$\mathrm{Sys\,1}\succ\mathrm{Sys\,2}\succ\mathrm{Sys\,4}\succ\mathrm{Sys\,3}$ &
+		$\mathrm{Sys\,1}\succ\mathrm{Sys\,2}\succ\mathrm{Sys\,4}\succ\mathrm{Sys\,3}$ &
+		Rank-1 Reversal! \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\subsubsection{\texorpdfstring{Effect of Alternative-to-Criteria Feedback on the Winning Platform's Lead}{Effect of Alternative-to-Criteria Feedback on the Winning Platform's Lead}}
+
+Alternative-to-Criteria feedback ($A \to T, R$) \textbf{completely reverses the Rank-1 winner} and creates a decisive lead for $\mathrm{Sys\,2}$:
+
+\begin{itemize}
+	\item Without feedback (both Model~F0 and Model~H), $\mathrm{Sys\,1}$ is the Rank-1 platform ($0.310147$ vs.\ $0.308443$ in Model~F0, a narrow margin of approximately $+0.001703$ using the unrounded outputs, and $0.327870$ vs.\ $0.274053$ in Model~H, a margin of $+0.053817$).
+	\item When feedback is activated in the Full ANP model, $\mathrm{Sys\,2}$'s own priority changes only slightly ($\delta_{\mathrm{Sys\,2}} = -0.002329$), whereas $\mathrm{Sys\,1}$ suffers a substantial drop ($\delta_{\mathrm{Sys\,1}} = -0.033132$). The alternatives' outgoing influence is allocated $85\%$ to Technical factors ($C_{TA}=0.85$) and $15\%$ to Risk \& Workforce factors ($C_{RA}=0.15$). Thus, feedback increases the influence of Technical factors relative to Risk \& Workforce factors; it does not directly allocate any alternative feedback to the Economic cluster. This shift favors the technical strengths of $\mathrm{Sys\,2}$ and erodes $\mathrm{Sys\,1}$'s relative advantage under the risk-related criteria. Consequently, feedback propels $\mathrm{Sys\,2}$ into first place with a $+0.029100$ margin ($0.306115$ vs.\ $0.277014$). Meanwhile, $\mathrm{Sys\,3}$ gains $+0.093859$ from the full network feedback and interdependency structure and overtakes $\mathrm{Sys\,4}$ for third place ($\delta_{\mathrm{Sys\,4}} = -0.058398$).
+\end{itemize}
+
+% ---------------------------------------------------------
+\subsection{\texorpdfstring{\textcolor{DarkBlue}{Part C: Elasticity, Absolute Sensitivity, and Risk-Mitigation Design}}{Part C: Elasticity, Absolute Sensitivity, and Risk-Mitigation Design}}
+% ---------------------------------------------------------
+
+Across the full risk-weight sweep from $\alpha_1 = 0.15$ to $\alpha_2 = 0.75$ ($\Delta\alpha / \bar{\alpha} = 0.60 / 0.45 = 4/3 \approx 1.333333$), we evaluate the absolute priority shift
+\[
+\Delta_i = \left|p_i(0.75) - p_i(0.15)\right|
+\]
+and the arc elasticity
+\[
+\mathcal{E}_i =
+\frac{
+	\bigl(p_i(\alpha_2) - p_i(\alpha_1)\bigr)
+	\big/
+	\tfrac{1}{2}\bigl(p_i(\alpha_2) + p_i(\alpha_1)\bigr)
+}{
+	(\alpha_2 - \alpha_1)
+	\big/
+	\tfrac{1}{2}(\alpha_2 + \alpha_1)
+}.
+\]
+
+\begin{center}
+	\small
+	\begin{tabular}{lccccc}
+		\toprule
+		\textbf{\textcolor{DarkBlue}{Alternative}} &
+		\textbf{\textcolor{DarkBlue}{$p_i(0.15)$}} &
+		\textbf{\textcolor{DarkBlue}{$p_i(0.75)$}} &
+		\textbf{\textcolor{DarkBlue}{Absolute Shift $\Delta_i$}} &
+		\textbf{\textcolor{DarkBlue}{Arc Elasticity $\mathcal{E}_i$}} &
+		\textbf{\textcolor{DarkBlue}{$|\mathcal{E}_i|$}} \\
+		\midrule
+		\textbf{Sys 1 (Cobots)}        & 0.277014 & 0.345475 & \textbf{0.068460} & $+0.164967$ & \textbf{0.164967} \\
+		\textbf{Sys 2 (AGV + AS/RS)}   & 0.306115 & 0.184277 & 0.121838          & $-0.372675$ & 0.372675 \\
+		\textbf{Sys 3 (Digital-Twin)}  & 0.225796 & 0.147733 & 0.078063          & $-0.313480$ & 0.313480 \\
+		\textbf{Sys 4 (CNC Semi-Auto)} & 0.191075 & 0.322516 & \textbf{0.131440} & $+0.383886$ & \textbf{0.383886} \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\begin{itemize}
+	\item \blue{Most Risk-Sensitive Alternative:} \textbf{$\mathrm{Sys\,4}$ (Conventional CNC + Semi-Auto Line)} exhibits the largest arc elasticity ($|\mathcal{E}_{\mathrm{Sys\,4}}| = 0.383886$, $\mathcal{E}_{\mathrm{Sys\,4}} = +0.383886$) as well as the largest absolute priority shift ($\Delta_{\mathrm{Sys\,4}} = 0.131440$), rising sharply from $0.191075$ (\#4) to $0.322516$ (\#2) because it scores highest on cybersecurity resilience ($w_{\mathrm{Sys\,4}|\mathrm{CYB}} = 0.489918$) and second-highest on workforce ease of adoption ($w_{\mathrm{Sys\,4}|\mathrm{SKL}} = 0.264118$). Close behind in magnitude (with opposite sign) is the high-throughput architecture \textbf{$\mathrm{Sys\,2}$} ($|\mathcal{E}_{\mathrm{Sys\,2}}| = 0.372675$, $\mathcal{E}_{\mathrm{Sys\,2}} = -0.372675$, $\Delta_{\mathrm{Sys\,2}} = 0.121838$), which loses nearly $40\%$ of its relative priority under high risk aversion.
+	\item \blue{Most Robust Alternative:} \textbf{$\mathrm{Sys\,1}$ (Collaborative Robot Cells)} is the most robust alternative with the smallest absolute shift ($\Delta_{\mathrm{Sys\,1}} = 0.068460$) and smallest elasticity ($|\mathcal{E}_{\mathrm{Sys\,1}}| = 0.164967$), maintaining a stable, high priority ($0.277\text{--}0.345$) across the entire risk spectrum.
+	\item \blue{Operational \& Contractual Mechanism to Reduce $\mathrm{Sys\,2}$'s Risk Sensitivity:} Because $\mathrm{Sys\,2}$ (Fully Automated AGV + AS/RS Line) is penalized primarily by its weak local scores under $\mathrm{CYB}$ ($0.151555$) and $\mathrm{SKL}$ ($0.142792$), the conglomerate should require a \textbf{Turnkey Managed-Automation SLA with Zero-Trust OT Network Micro-Segmentation and Vendor-Staffed On-Site Digital Operations Training}. Specifically, binding the vendor to an IEC~62443-compliant air-gapped/micro-segmented industrial control architecture with $24/7$ managed Security Operations Center (SOC) liability coverage directly mitigates $\mathrm{CYB}$ exposure, while a multi-year vendor-embedded technician residency and simulator-based certification program bridges the internal $\mathrm{SKL}$ gap. These interventions are expected to improve $\mathrm{Sys\,2}$'s local priorities under $R$ and may shift the Rank-1 crossover threshold $\alpha^*$ upward; the magnitude of that shift must be established by rerunning the sensitivity analysis with the revised pairwise judgments.
+\end{itemize}
+
+	
+\end{document}

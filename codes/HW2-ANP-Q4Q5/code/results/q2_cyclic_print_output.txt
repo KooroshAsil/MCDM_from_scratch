@@ -1,0 +1,131 @@
+================================================================================
+ANP ENGINE — q2_cyclic.xlsx
+================================================================================
+
+convention     = active
+clusters       = Criteria, Alternatives
+N (node count) = 6
+--------------------------------------------------------------------------------
+Phase 1 — Network
+
+cluster_matrix C (row = target, col = parent)
+
+
+                Criteria  Alternatives
+Criteria          0.0000        1.0000
+Alternatives      1.0000        0.0000
+
+block influence matrix B
+
+
+                Criteria  Alternatives
+Criteria               0             1
+Alternatives           1             0
+
+--------------------------------------------------------------------------------
+Phase 2 — Local priorities and consistency
+
+  parent         target            k      lambda          CR  status
+  ------------------------------------------------------------------
+  Cost           Alternatives      3    3.000000    0.000000  ok
+  Efficiency     Alternatives      3    3.053622    0.046225  ok
+  Safety         Alternatives      3    3.000000    0.000000  ok
+  LFP            Criteria          3    3.000000    0.000000  ok
+  VRFB           Criteria          3    3.000000    0.000000  ok
+  GHS            Criteria          3    3.000000    0.000000  ok
+
+max_CR = 0.046225
+
+local priority vectors
+  (Cost -> Alternatives): 0.571429  0.285714  0.142857
+  (Efficiency -> Alternatives): 0.310814  0.493386  0.195800
+  (Safety -> Alternatives): 0.142857  0.571429  0.285714
+  (LFP -> Criteria): 0.571429  0.142857  0.285714
+  (VRFB -> Criteria): 0.285714  0.571429  0.142857
+  (GHS -> Criteria): 0.285714  0.142857  0.571429
+--------------------------------------------------------------------------------
+Phase 3 — Supermatrices
+
+unweighted supermatrix U
+
+
+                Cost  Efficiency  Safety     LFP    VRFB     GHS
+Cost          0.0000      0.0000  0.0000  0.5714  0.2857  0.2857
+Efficiency    0.0000      0.0000  0.0000  0.1429  0.5714  0.1429
+Safety        0.0000      0.0000  0.0000  0.2857  0.1429  0.5714
+LFP           0.5714      0.3108  0.1429  0.0000  0.0000  0.0000
+VRFB          0.2857      0.4934  0.5714  0.0000  0.0000  0.0000
+GHS           0.1429      0.1958  0.2857  0.0000  0.0000  0.0000
+
+weighted supermatrix W
+
+
+                Cost  Efficiency  Safety     LFP    VRFB     GHS
+Cost          0.0000      0.0000  0.0000  0.5714  0.2857  0.2857
+Efficiency    0.0000      0.0000  0.0000  0.1429  0.5714  0.1429
+Safety        0.0000      0.0000  0.0000  0.2857  0.1429  0.5714
+LFP           0.5714      0.3108  0.1429  0.0000  0.0000  0.0000
+VRFB          0.2857      0.4934  0.5714  0.0000  0.0000  0.0000
+GHS           0.1429      0.1958  0.2857  0.0000  0.0000  0.0000
+
+column stochastic = True
+max |colsum - 1|  = 2.22e-16
+--------------------------------------------------------------------------------
+Phase 4 — Limit supermatrix
+
+period     = 2
+iterations = 300
+
+limit supermatrix W_bar
+
+
+                Cost  Efficiency  Safety     LFP    VRFB     GHS
+Cost          0.1950      0.1950  0.1950  0.1950  0.1950  0.1950
+Efficiency    0.1645      0.1645  0.1645  0.1645  0.1645  0.1645
+Safety        0.1405      0.1405  0.1405  0.1405  0.1405  0.1405
+LFP           0.1826      0.1826  0.1826  0.1826  0.1826  0.1826
+VRFB          0.2172      0.2172  0.2172  0.2172  0.2172  0.2172
+GHS           0.1002      0.1002  0.1002  0.1002  0.1002  0.1002
+--------------------------------------------------------------------------------
+Phase 5 — Final priorities
+
+global priority vector g
+
+  Cost                 0.195042
+  Efficiency           0.164493
+  Safety               0.140465
+  LFP                  0.182646
+  VRFB                 0.217151
+  GHS                  0.100204
+
+Global priorities (total pie)
+  Cost                 0.195042
+  Efficiency           0.164493
+  Safety               0.140465
+  LFP                  0.182646
+  VRFB                 0.217151
+  GHS                  0.100204
+
+Cluster 'Criteria' priorities (normalized)
+  Cost                 0.390083
+  Efficiency           0.328986
+  Safety               0.280931
+
+Cluster 'Alternatives' priorities (normalized)
+  LFP                  0.365291
+  VRFB                 0.434301
+  GHS                  0.200408
+
+
+ranking
+Cluster 'Criteria' ranking:
+  1. Cost                 0.390083
+  2. Efficiency           0.328986
+  3. Safety               0.280931
+
+Cluster 'Alternatives' ranking:
+  1. VRFB                 0.434301
+  2. LFP                  0.365291
+  3. GHS                  0.200408
+
+================================================================================

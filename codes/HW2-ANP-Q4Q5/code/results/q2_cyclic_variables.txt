@@ -1,0 +1,948 @@
+RUN LABEL : q2_cyclic
+SOURCE    : ./inputs/q2_cyclic.xlsx
+================================================================================
+READABLE SUMMARY OF STORED VARIABLES
+================================================================================
+
+{'data': {'nodes': [{'index': 1, 'name': 'Cost', 'cluster': 'Criteria'},
+                    {'index': 2, 'name': 'Efficiency', 'cluster': 'Criteria'},
+                    {'index': 3, 'name': 'Safety', 'cluster': 'Criteria'},
+                    {'index': 4, 'name': 'LFP', 'cluster': 'Alternatives'},
+                    {'index': 5, 'name': 'VRFB', 'cluster': 'Alternatives'},
+                    {'index': 6, 'name': 'GHS', 'cluster': 'Alternatives'}],
+          'nodes_list': ['Cost', 'Efficiency', 'Safety', 'LFP', 'VRFB', 'GHS'],
+          'node_by_name': {'Cost': {'index': 1, 'name': 'Cost', 'cluster': 'Criteria'},
+                           'Efficiency': {'index': 2, 'name': 'Efficiency', 'cluster': 'Criteria'},
+                           'Safety': {'index': 3, 'name': 'Safety', 'cluster': 'Criteria'},
+                           'LFP': {'index': 4, 'name': 'LFP', 'cluster': 'Alternatives'},
+                           'VRFB': {'index': 5, 'name': 'VRFB', 'cluster': 'Alternatives'},
+                           'GHS': {'index': 6, 'name': 'GHS', 'cluster': 'Alternatives'}},
+          'nodes_by_code': {'1': {'index': 1, 'name': 'Cost', 'cluster': 'Criteria'},
+                            '2': {'index': 2, 'name': 'Efficiency', 'cluster': 'Criteria'},
+                            '3': {'index': 3, 'name': 'Safety', 'cluster': 'Criteria'},
+                            '4': {'index': 4, 'name': 'LFP', 'cluster': 'Alternatives'},
+                            '5': {'index': 5, 'name': 'VRFB', 'cluster': 'Alternatives'},
+                            '6': {'index': 6, 'name': 'GHS', 'cluster': 'Alternatives'}},
+          'clusters_list': ['Criteria', 'Alternatives'],
+          'cluster_codes': {'Criteria': 0, 'Alternatives': 1},
+          'cluster_members': {'Criteria': ['Cost', 'Efficiency', 'Safety'],
+                              'Alternatives': ['LFP', 'VRFB', 'GHS']},
+          'cluster_matrix': [[0.0, 1.0], [1.0, 0.0]],
+          'pcms': [{'parent': 'Cost',
+                    'target_cluster': 'Alternatives',
+                    'child_names': ['LFP', 'VRFB', 'GHS'],
+                    'matrix': [[1.0, 2.0, 4.0], [0.5, 1.0, 2.0], [0.25, 0.5, 1.0]]},
+                   {'parent': 'Efficiency',
+                    'target_cluster': 'Alternatives',
+                    'child_names': ['LFP', 'VRFB', 'GHS'],
+                    'matrix': [[1.0, 0.5, 2.0], [2.0, 1.0, 2.0], [0.5, 0.5, 1.0]]},
+                   {'parent': 'Safety',
+                    'target_cluster': 'Alternatives',
+                    'child_names': ['LFP', 'VRFB', 'GHS'],
+                    'matrix': [[1.0, 0.25, 0.5], [4.0, 1.0, 2.0], [2.0, 0.5, 1.0]]},
+                   {'parent': 'LFP',
+                    'target_cluster': 'Criteria',
+                    'child_names': ['Cost', 'Efficiency', 'Safety'],
+                    'matrix': [[1.0, 4.0, 2.0], [0.25, 1.0, 0.5], [0.5, 2.0, 1.0]]},
+                   {'parent': 'VRFB',
+                    'target_cluster': 'Criteria',
+                    'child_names': ['Cost', 'Efficiency', 'Safety'],
+                    'matrix': [[1.0, 0.5, 2.0], [2.0, 1.0, 4.0], [0.5, 0.25, 1.0]]},
+                   {'parent': 'GHS',
+                    'target_cluster': 'Criteria',
+                    'child_names': ['Cost', 'Efficiency', 'Safety'],
+                    'matrix': [[1.0, 2.0, 0.5], [0.5, 1.0, 0.25], [2.0, 4.0, 1.0]]}],
+          'R': [[0, 0, 0, 1, 1, 1],
+                [0, 0, 0, 1, 1, 1],
+                [0, 0, 0, 1, 1, 1],
+                [1, 1, 1, 0, 0, 0],
+                [1, 1, 1, 0, 0, 0],
+                [1, 1, 1, 0, 0, 0]],
+          'B': [[0, 1], [1, 0]],
+          'N': 6},
+ 'pcm_results': {"('Cost', 'Alternatives')": {'parent': 'Cost',
+                                              'target_cluster': 'Alternatives',
+                                              'child_names': ['LFP', 'VRFB', 'GHS'],
+                                              'w': [0.5714285714285715,
+                                                    0.2857142857142856,
+                                                    0.14285714285714282],
+                                              'lambda_max': 3.0,
+                                              'ri': 0.58,
+                                              'ci': 0.0,
+                                              'cr': 0.0,
+                                              'is_consistent': True},
+                 "('Efficiency', 'Alternatives')": {'parent': 'Efficiency',
+                                                    'target_cluster': 'Alternatives',
+                                                    'child_names': ['LFP', 'VRFB', 'GHS'],
+                                                    'w': [0.3108136826071822,
+                                                          0.4933859667367513,
+                                                          0.19580035065606652],
+                                                    'lambda_max': 3.053621575878971,
+                                                    'ri': 0.58,
+                                                    'ci': 0.026810787939485436,
+                                                    'cr': 0.046225496447388686,
+                                                    'is_consistent': True},
+                 "('Safety', 'Alternatives')": {'parent': 'Safety',
+                                                'target_cluster': 'Alternatives',
+                                                'child_names': ['LFP', 'VRFB', 'GHS'],
+                                                'w': [0.1428571428571429,
+                                                      0.5714285714285714,
+                                                      0.2857142857142857],
+                                                'lambda_max': 3.0,
+                                                'ri': 0.58,
+                                                'ci': 0.0,
+                                                'cr': 0.0,
+                                                'is_consistent': True},
+                 "('LFP', 'Criteria')": {'parent': 'LFP',
+                                         'target_cluster': 'Criteria',
+                                         'child_names': ['Cost', 'Efficiency', 'Safety'],
+                                         'w': [0.5714285714285716,
+                                               0.14285714285714282,
+                                               0.2857142857142857],
+                                         'lambda_max': 3.0,
+                                         'ri': 0.58,
+                                         'ci': 0.0,
+                                         'cr': 0.0,
+                                         'is_consistent': True},
+                 "('VRFB', 'Criteria')": {'parent': 'VRFB',
+                                          'target_cluster': 'Criteria',
+                                          'child_names': ['Cost', 'Efficiency', 'Safety'],
+                                          'w': [0.2857142857142858,
+                                                0.5714285714285714,
+                                                0.14285714285714285],
+                                          'lambda_max': 3.0,
+                                          'ri': 0.58,
+                                          'ci': 0.0,
+                                          'cr': 0.0,
+                                          'is_consistent': True},
+                 "('GHS', 'Criteria')": {'parent': 'GHS',
+                                         'target_cluster': 'Criteria',
+                                         'child_names': ['Cost', 'Efficiency', 'Safety'],
+                                         'w': [0.2857142857142858,
+                                               0.14285714285714282,
+                                               0.5714285714285714],
+                                         'lambda_max': 3.0,
+                                         'ri': 0.58,
+                                         'ci': 0.0,
+                                         'cr': 0.0,
+                                         'is_consistent': True}},
+ 'U': [[0.0, 0.0, 0.0, 0.5714285714285716, 0.2857142857142858, 0.2857142857142858],
+       [0.0, 0.0, 0.0, 0.14285714285714282, 0.5714285714285714, 0.14285714285714282],
+       [0.0, 0.0, 0.0, 0.2857142857142857, 0.14285714285714285, 0.5714285714285714],
+       [0.5714285714285715, 0.3108136826071822, 0.1428571428571429, 0.0, 0.0, 0.0],
+       [0.2857142857142856, 0.4933859667367513, 0.5714285714285714, 0.0, 0.0, 0.0],
+       [0.14285714285714282, 0.19580035065606652, 0.2857142857142857, 0.0, 0.0, 0.0]],
+ 'W': [[0.0, 0.0, 0.0, 0.5714285714285716, 0.2857142857142858, 0.2857142857142858],
+       [0.0, 0.0, 0.0, 0.14285714285714282, 0.5714285714285714, 0.14285714285714282],
+       [0.0, 0.0, 0.0, 0.2857142857142857, 0.14285714285714285, 0.5714285714285714],
+       [0.5714285714285716, 0.31081368260718223, 0.1428571428571429, 0.0, 0.0, 0.0],
+       [0.28571428571428564, 0.49338596673675134, 0.5714285714285714, 0.0, 0.0, 0.0],
+       [0.14285714285714285, 0.19580035065606655, 0.2857142857142857, 0.0, 0.0, 0.0]],
+ 'W_bar': [[0.1950415760193871,
+            0.1950415760193871,
+            0.19504157601938707,
+            0.1950415760193871,
+            0.1950415760193871,
+            0.19504157601938707],
+           [0.16449313503926016,
+            0.16449313503926016,
+            0.16449313503926014,
+            0.16449313503926016,
+            0.16449313503926014,
+            0.16449313503926014],
+           [0.14046528894135782,
+            0.14046528894135782,
+            0.14046528894135782,
+            0.14046528894135782,
+            0.14046528894135782,
+            0.14046528894135782],
+           [0.1826455160678532,
+            0.1826455160678532,
+            0.18264551606785318,
+            0.1826455160678532,
+            0.1826455160678532,
+            0.18264551606785318],
+           [0.21715064842493603,
+            0.21715064842493603,
+            0.217150648424936,
+            0.21715064842493606,
+            0.21715064842493603,
+            0.217150648424936],
+           [0.10020383550721848,
+            0.10020383550721848,
+            0.10020383550721847,
+            0.10020383550721848,
+            0.10020383550721848,
+            0.10020383550721848]],
+ 'period': 2,
+ 'k_used': 300,
+ 'max_CR': 0.046225496447388686,
+ 'stochastic_ok': True,
+ 'stochastic_dev': 2.220446049250313e-16,
+ 'priorities': {'g': [0.1950415760193871,
+                      0.16449313503926014,
+                      0.14046528894135782,
+                      0.1826455160678532,
+                      0.21715064842493603,
+                      0.10020383550721847],
+                'node_names': ['Cost', 'Efficiency', 'Safety', 'LFP', 'VRFB', 'GHS'],
+                'global': {'Cost': 0.1950415760193871,
+                           'Efficiency': 0.16449313503926014,
+                           'Safety': 0.14046528894135782,
+                           'LFP': 0.1826455160678532,
+                           'VRFB': 0.21715064842493603,
+                           'GHS': 0.10020383550721847},
+                'by_cluster': {'Criteria': {'names': ['Cost', 'Efficiency', 'Safety'],
+                                            'raw': {'Cost': 0.1950415760193871,
+                                                    'Efficiency': 0.16449313503926014,
+                                                    'Safety': 0.14046528894135782},
+                                            'norm': {'Cost': 0.3900831520387703,
+                                                     'Efficiency': 0.328986270078517,
+                                                     'Safety': 0.2809305778827128},
+                                            'cluster_total': 0.500000000000005},
+                               'Alternatives': {'names': ['LFP', 'VRFB', 'GHS'],
+                                                'raw': {'LFP': 0.1826455160678532,
+                                                        'VRFB': 0.21715064842493603,
+                                                        'GHS': 0.10020383550721847},
+                                                'norm': {'LFP': 0.3652910321357008,
+                                                         'VRFB': 0.4343012968498654,
+                                                         'GHS': 0.20040767101443385},
+                                                'cluster_total': 0.5000000000000077}}},
+ 'ranking': {'Criteria': [['Cost', 0.3900831520387703],
+                          ['Efficiency', 0.328986270078517],
+                          ['Safety', 0.2809305778827128]],
+             'Alternatives': [['VRFB', 0.4343012968498654],
+                              ['LFP', 0.3652910321357008],
+                              ['GHS', 0.20040767101443385]]},
+ 'convention': 'active',
+ 'filename': './inputs/q2_cyclic.xlsx'}
+
+
+================================================================================
+STRUCTURED JSON REPRESENTATION OF STORED VARIABLES
+================================================================================
+
+{
+  "data": {
+    "nodes": [
+      {
+        "index": 1,
+        "name": "Cost",
+        "cluster": "Criteria"
+      },
+      {
+        "index": 2,
+        "name": "Efficiency",
+        "cluster": "Criteria"
+      },
+      {
+        "index": 3,
+        "name": "Safety",
+        "cluster": "Criteria"
+      },
+      {
+        "index": 4,
+        "name": "LFP",
+        "cluster": "Alternatives"
+      },
+      {
+        "index": 5,
+        "name": "VRFB",
+        "cluster": "Alternatives"
+      },
+      {
+        "index": 6,
+        "name": "GHS",
+        "cluster": "Alternatives"
+      }
+    ],
+    "nodes_list": [
+      "Cost",
+      "Efficiency",
+      "Safety",
+      "LFP",
+      "VRFB",
+      "GHS"
+    ],
+    "node_by_name": {
+      "Cost": {
+        "index": 1,
+        "name": "Cost",
+        "cluster": "Criteria"
+      },
+      "Efficiency": {
+        "index": 2,
+        "name": "Efficiency",
+        "cluster": "Criteria"
+      },
+      "Safety": {
+        "index": 3,
+        "name": "Safety",
+        "cluster": "Criteria"
+      },
+      "LFP": {
+        "index": 4,
+        "name": "LFP",
+        "cluster": "Alternatives"
+      },
+      "VRFB": {
+        "index": 5,
+        "name": "VRFB",
+        "cluster": "Alternatives"
+      },
+      "GHS": {
+        "index": 6,
+        "name": "GHS",
+        "cluster": "Alternatives"
+      }
+    },
+    "nodes_by_code": {
+      "1": {
+        "index": 1,
+        "name": "Cost",
+        "cluster": "Criteria"
+      },
+      "2": {
+        "index": 2,
+        "name": "Efficiency",
+        "cluster": "Criteria"
+      },
+      "3": {
+        "index": 3,
+        "name": "Safety",
+        "cluster": "Criteria"
+      },
+      "4": {
+        "index": 4,
+        "name": "LFP",
+        "cluster": "Alternatives"
+      },
+      "5": {
+        "index": 5,
+        "name": "VRFB",
+        "cluster": "Alternatives"
+      },
+      "6": {
+        "index": 6,
+        "name": "GHS",
+        "cluster": "Alternatives"
+      }
+    },
+    "clusters_list": [
+      "Criteria",
+      "Alternatives"
+    ],
+    "cluster_codes": {
+      "Criteria": 0,
+      "Alternatives": 1
+    },
+    "cluster_members": {
+      "Criteria": [
+        "Cost",
+        "Efficiency",
+        "Safety"
+      ],
+      "Alternatives": [
+        "LFP",
+        "VRFB",
+        "GHS"
+      ]
+    },
+    "cluster_matrix": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "pcms": [
+      {
+        "parent": "Cost",
+        "target_cluster": "Alternatives",
+        "child_names": [
+          "LFP",
+          "VRFB",
+          "GHS"
+        ],
+        "matrix": [
+          [
+            1.0,
+            2.0,
+            4.0
+          ],
+          [
+            0.5,
+            1.0,
+            2.0
+          ],
+          [
+            0.25,
+            0.5,
+            1.0
+          ]
+        ]
+      },
+      {
+        "parent": "Efficiency",
+        "target_cluster": "Alternatives",
+        "child_names": [
+          "LFP",
+          "VRFB",
+          "GHS"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.5,
+            2.0
+          ],
+          [
+            2.0,
+            1.0,
+            2.0
+          ],
+          [
+            0.5,
+            0.5,
+            1.0
+          ]
+        ]
+      },
+      {
+        "parent": "Safety",
+        "target_cluster": "Alternatives",
+        "child_names": [
+          "LFP",
+          "VRFB",
+          "GHS"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.25,
+            0.5
+          ],
+          [
+            4.0,
+            1.0,
+            2.0
+          ],
+          [
+            2.0,
+            0.5,
+            1.0
+          ]
+        ]
+      },
+      {
+        "parent": "LFP",
+        "target_cluster": "Criteria",
+        "child_names": [
+          "Cost",
+          "Efficiency",
+          "Safety"
+        ],
+        "matrix": [
+          [
+            1.0,
+            4.0,
+            2.0
+          ],
+          [
+            0.25,
+            1.0,
+            0.5
+          ],
+          [
+            0.5,
+            2.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "parent": "VRFB",
+        "target_cluster": "Criteria",
+        "child_names": [
+          "Cost",
+          "Efficiency",
+          "Safety"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.5,
+            2.0
+          ],
+          [
+            2.0,
+            1.0,
+            4.0
+          ],
+          [
+            0.5,
+            0.25,
+            1.0
+          ]
+        ]
+      },
+      {
+        "parent": "GHS",
+        "target_cluster": "Criteria",
+        "child_names": [
+          "Cost",
+          "Efficiency",
+          "Safety"
+        ],
+        "matrix": [
+          [
+            1.0,
+            2.0,
+            0.5
+          ],
+          [
+            0.5,
+            1.0,
+            0.25
+          ],
+          [
+            2.0,
+            4.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "R": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "N": 6
+  },
+  "pcm_results": {
+    "('Cost', 'Alternatives')": {
+      "parent": "Cost",
+      "target_cluster": "Alternatives",
+      "child_names": [
+        "LFP",
+        "VRFB",
+        "GHS"
+      ],
+      "w": [
+        0.5714285714285715,
+        0.2857142857142856,
+        0.14285714285714282
+      ],
+      "lambda_max": 3.0,
+      "ri": 0.58,
+      "ci": 0.0,
+      "cr": 0.0,
+      "is_consistent": true
+    },
+    "('Efficiency', 'Alternatives')": {
+      "parent": "Efficiency",
+      "target_cluster": "Alternatives",
+      "child_names": [
+        "LFP",
+        "VRFB",
+        "GHS"
+      ],
+      "w": [
+        0.3108136826071822,
+        0.4933859667367513,
+        0.19580035065606652
+      ],
+      "lambda_max": 3.053621575878971,
+      "ri": 0.58,
+      "ci": 0.026810787939485436,
+      "cr": 0.046225496447388686,
+      "is_consistent": true
+    },
+    "('Safety', 'Alternatives')": {
+      "parent": "Safety",
+      "target_cluster": "Alternatives",
+      "child_names": [
+        "LFP",
+        "VRFB",
+        "GHS"
+      ],
+      "w": [
+        0.1428571428571429,
+        0.5714285714285714,
+        0.2857142857142857
+      ],
+      "lambda_max": 3.0,
+      "ri": 0.58,
+      "ci": 0.0,
+      "cr": 0.0,
+      "is_consistent": true
+    },
+    "('LFP', 'Criteria')": {
+      "parent": "LFP",
+      "target_cluster": "Criteria",
+      "child_names": [
+        "Cost",
+        "Efficiency",
+        "Safety"
+      ],
+      "w": [
+        0.5714285714285716,
+        0.14285714285714282,
+        0.2857142857142857
+      ],
+      "lambda_max": 3.0,
+      "ri": 0.58,
+      "ci": 0.0,
+      "cr": 0.0,
+      "is_consistent": true
+    },
+    "('VRFB', 'Criteria')": {
+      "parent": "VRFB",
+      "target_cluster": "Criteria",
+      "child_names": [
+        "Cost",
+        "Efficiency",
+        "Safety"
+      ],
+      "w": [
+        0.2857142857142858,
+        0.5714285714285714,
+        0.14285714285714285
+      ],
+      "lambda_max": 3.0,
+      "ri": 0.58,
+      "ci": 0.0,
+      "cr": 0.0,
+      "is_consistent": true
+    },
+    "('GHS', 'Criteria')": {
+      "parent": "GHS",
+      "target_cluster": "Criteria",
+      "child_names": [
+        "Cost",
+        "Efficiency",
+        "Safety"
+      ],
+      "w": [
+        0.2857142857142858,
+        0.14285714285714282,
+        0.5714285714285714
+      ],
+      "lambda_max": 3.0,
+      "ri": 0.58,
+      "ci": 0.0,
+      "cr": 0.0,
+      "is_consistent": true
+    }
+  },
+  "U": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.5714285714285716,
+      0.2857142857142858,
+      0.2857142857142858
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.14285714285714282,
+      0.5714285714285714,
+      0.14285714285714282
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.2857142857142857,
+      0.14285714285714285,
+      0.5714285714285714
+    ],
+    [
+      0.5714285714285715,
+      0.3108136826071822,
+      0.1428571428571429,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.2857142857142856,
+      0.4933859667367513,
+      0.5714285714285714,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.14285714285714282,
+      0.19580035065606652,
+      0.2857142857142857,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "W": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.5714285714285716,
+      0.2857142857142858,
+      0.2857142857142858
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.14285714285714282,
+      0.5714285714285714,
+      0.14285714285714282
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.2857142857142857,
+      0.14285714285714285,
+      0.5714285714285714
+    ],
+    [
+      0.5714285714285716,
+      0.31081368260718223,
+      0.1428571428571429,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.28571428571428564,
+      0.49338596673675134,
+      0.5714285714285714,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.14285714285714285,
+      0.19580035065606655,
+      0.2857142857142857,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "W_bar": [
+    [
+      0.1950415760193871,
+      0.1950415760193871,
+      0.19504157601938707,
+      0.1950415760193871,
+      0.1950415760193871,
+      0.19504157601938707
+    ],
+    [
+      0.16449313503926016,
+      0.16449313503926016,
+      0.16449313503926014,
+      0.16449313503926016,
+      0.16449313503926014,
+      0.16449313503926014
+    ],
+    [
+      0.14046528894135782,
+      0.14046528894135782,
+      0.14046528894135782,
+      0.14046528894135782,
+      0.14046528894135782,
+      0.14046528894135782
+    ],
+    [
+      0.1826455160678532,
+      0.1826455160678532,
+      0.18264551606785318,
+      0.1826455160678532,
+      0.1826455160678532,
+      0.18264551606785318
+    ],
+    [
+      0.21715064842493603,
+      0.21715064842493603,
+      0.217150648424936,
+      0.21715064842493606,
+      0.21715064842493603,
+      0.217150648424936
+    ],
+    [
+      0.10020383550721848,
+      0.10020383550721848,
+      0.10020383550721847,
+      0.10020383550721848,
+      0.10020383550721848,
+      0.10020383550721848
+    ]
+  ],
+  "period": 2,
+  "k_used": 300,
+  "max_CR": 0.046225496447388686,
+  "stochastic_ok": true,
+  "stochastic_dev": 2.220446049250313e-16,
+  "priorities": {
+    "g": [
+      0.1950415760193871,
+      0.16449313503926014,
+      0.14046528894135782,
+      0.1826455160678532,
+      0.21715064842493603,
+      0.10020383550721847
+    ],
+    "node_names": [
+      "Cost",
+      "Efficiency",
+      "Safety",
+      "LFP",
+      "VRFB",
+      "GHS"
+    ],
+    "global": {
+      "Cost": 0.1950415760193871,
+      "Efficiency": 0.16449313503926014,
+      "Safety": 0.14046528894135782,
+      "LFP": 0.1826455160678532,
+      "VRFB": 0.21715064842493603,
+      "GHS": 0.10020383550721847
+    },
+    "by_cluster": {
+      "Criteria": {
+        "names": [
+          "Cost",
+          "Efficiency",
+          "Safety"
+        ],
+        "raw": {
+          "Cost": 0.1950415760193871,
+          "Efficiency": 0.16449313503926014,
+          "Safety": 0.14046528894135782
+        },
+        "norm": {
+          "Cost": 0.3900831520387703,
+          "Efficiency": 0.328986270078517,
+          "Safety": 0.2809305778827128
+        },
+        "cluster_total": 0.500000000000005
+      },
+      "Alternatives": {
+        "names": [
+          "LFP",
+          "VRFB",
+          "GHS"
+        ],
+        "raw": {
+          "LFP": 0.1826455160678532,
+          "VRFB": 0.21715064842493603,
+          "GHS": 0.10020383550721847
+        },
+        "norm": {
+          "LFP": 0.3652910321357008,
+          "VRFB": 0.4343012968498654,
+          "GHS": 0.20040767101443385
+        },
+        "cluster_total": 0.5000000000000077
+      }
+    }
+  },
+  "ranking": {
+    "Criteria": [
+      [
+        "Cost",
+        0.3900831520387703
+      ],
+      [
+        "Efficiency",
+        0.328986270078517
+      ],
+      [
+        "Safety",
+        0.2809305778827128
+      ]
+    ],
+    "Alternatives": [
+      [
+        "VRFB",
+        0.4343012968498654
+      ],
+      [
+        "LFP",
+        0.3652910321357008
+      ],
+      [
+        "GHS",
+        0.20040767101443385
+      ]
+    ]
+  },
+  "convention": "active",
+  "filename": "./inputs/q2_cyclic.xlsx"
+}
